@@ -2,7 +2,7 @@
 title: "当 Kubernetes 遇见 AI：云厂商如何为大模型训练重塑基础设施"
 date: 2025-12-04
 draft: false
-tags: [Agent, AI, Vibe Coding, 大模型, MCP]
+tags: [AI Agent, AI, Vibe Coding, 大模型, MCP, AI 编程, AI Infra]
 description: "Google Cloud 实验环境跑通 13 万节点 GKE、AWS 支持 10 万节点 EKS，本文从 xAI、Meta、Anthropic 的算力竞赛切入，剖析云厂商如何为大模型训练重塑超大规模 Kubernetes 集群的底层基础设施。"
 ---
 

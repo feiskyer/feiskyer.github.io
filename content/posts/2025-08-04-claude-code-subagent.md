@@ -2,7 +2,7 @@
 title: "Claude Code SubAgent"
 date: 2025-08-04T18:22:28+08:00
 draft: false
-tags: [AI, Vibe Coding, Claude Code, Agent]
+tags: [AI, Vibe Coding, Claude Code, AI Agent, AI 编程]
 description: "讲解 Claude Code SubAgent 的工作原理，如何用独立上下文窗口解决多任务下的上下文混乱与工具选择问题，并分享创建、调用 SubAgent 以及链式调用、动态选择等进阶技巧。"
 faq:
   - question: "Claude Code SubAgent 是什么？"

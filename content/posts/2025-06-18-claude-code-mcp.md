@@ -1,7 +1,7 @@
 ---
 title: "Claude Code MCP 扩展：外部工具接入指南"
 date: 2025-06-18T18:19:45+08:00
-tags: [AI, Vibe Coding, Claude Code]
+tags: [AI, Vibe Coding, Claude Code, AI 编程]
 draft: false
 description: "Claude Code 的 MCP 扩展指南，介绍 Model Context Protocol 如何让 Claude Code 无缝接入外部工具和数据源，讲解内置工具能力、MCP 服务器配置方法，并提示防范提示注入等安全风险。"
 ---

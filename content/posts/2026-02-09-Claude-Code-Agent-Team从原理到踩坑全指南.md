@@ -2,7 +2,7 @@
 title: "Claude Code 多 Agent 组队开发：从原理到踩坑全指南"
 date: 2026-02-09T10:00:00+08:00
 draft: false
-tags: [AI, Claude Code, Agent Team, 多Agent, AI Agent, 协作开发]
+tags: [AI, Claude Code, Agent Team, 多Agent, AI Agent, 协作开发, AI 编程]
 description: "深入解析 Claude Code 的 Agent Team 多 Agent 组队开发功能，从系统提示词原理到快速上手、Delegate Mode、Plan Approval 等进阶技巧，并总结文件冲突、Token 消耗、会话恢复等实战踩坑经验与避坑指南。"
 ---
 

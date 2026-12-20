@@ -2,7 +2,7 @@
 title: "跟踪 Claude Code 的大语言模型调用过程"
 date: 2025-06-25T19:17:44+08:00
 draft: false
-tags: [AI, LLM, Vibe Coding, Claude Code]
+tags: [AI, LLM, Vibe Coding, Claude Code, AI 编程]
 description: "使用 Claude Code 时我们往往只能看到最终输出，看不到内部的系统提示和工具调用过程。本文介绍轻量级跟踪工具 claude-trace，通过拦截 Node.js 模块加载机制，完整记录 Claude Code 与 Anthropic API 之间的交互，帮助你透视 AI 编程助手的内部工作原理。"
 ---
 

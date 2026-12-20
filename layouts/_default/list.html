@@ -15,6 +15,7 @@
     {{ if eq .Kind "term" }}{{ partial "breadcrumbs.html" . }}{{ end }}
     <h1>{{ if eq .Kind "term" }}{{ .Title }}{{ else }}文章{{ end }}</h1>
     <p>{{ if eq .Kind "term" }}这个主题下共 {{ len .Pages }} 篇文章。{{ else }}共 {{ len .Pages }} 篇，从 {{ (index .Pages.ByDate 0).Date.Year }} 年写到现在，按时间倒序排列。{{ end }}</p>
+    {{ if eq .Kind "term" }}{{ with .Content }}<div class="prose term__intro">{{ . }}</div>{{ end }}{{ end }}
     {{ if gt (len .Pages) 20 }}
     <div class="filter" id="filter" hidden>
       <label for="filter-input">筛选</label>

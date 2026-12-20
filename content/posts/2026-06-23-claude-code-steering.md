@@ -2,7 +2,7 @@
 title: "终于搞明白 Claude Code 为什么会忽略我的指令了"
 date: 2026-06-23T10:00:00+08:00
 draft: false
-tags: [Claude Code, Anthropic, AI 编程, Harness, Skills, Hooks]
+tags: [Claude Code, Anthropic, AI 编程, Agent Harness, Skills, Hooks]
 description: "Claude Code 忽略指令的根因是上下文膨胀。本文编译 Anthropic 官方指南，讲清 CLAUDE.md、Rules、Skills、Subagents、Hooks、Output Styles 这 7 种引导方法的加载时机、压缩行为与上下文成本，并给出四层分级的实践顺序。"
 ---
 

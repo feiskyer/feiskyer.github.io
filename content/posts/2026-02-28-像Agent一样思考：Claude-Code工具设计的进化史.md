@@ -2,7 +2,7 @@
 title: "像 Agent 一样思考：Claude Code 工具设计的进化史"
 date: 2026-02-28T10:00:00+08:00
 draft: false
-tags: [Claude Code, AI Agent, 工具设计, 提示词工程, MCP]
+tags: [Claude Code, AI Agent, 工具设计, 提示词工程, MCP, AI 编程]
 description: "编译自 Claude Code 工程师 Thariq 的长文，复盘工具设计方法论：AskUserQuestion 的三次迭代、Todo 演化为 Task、搜索从 RAG 到 Grep，以及渐进式披露如何在不加工具的情况下扩展 Agent 能力。"
 ---
 

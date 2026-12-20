@@ -1,7 +1,7 @@
 ---
 title: "Claude Code 省钱开挂：一键接入 OpenAI/Gemini/DeepSeek"
 date: 2025-06-17T12:20:15+08:00
-tags: [AI, Vibe Coding, Claude Code]
+tags: [AI, Vibe Coding, Claude Code, AI 编程]
 draft: false
 description: "教你借助 LiteLLM 网关代理为 Claude Code 接入 OpenAI GPT、DeepSeek、Gemini 等其他大模型，通过集中认证、成本控制和模型路由降低 API 开销，享受灵活切换模型的省钱玩法。"
 ---

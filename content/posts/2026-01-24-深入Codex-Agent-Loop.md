@@ -2,7 +2,7 @@
 title: "深入 Codex Agent Loop：OpenAI 详解智能体核心循环"
 date: 2026-01-24T10:00:00+08:00
 draft: false
-tags: [AI, Agent, OpenAI, Codex, LLM]
+tags: [AI, AI Agent, OpenAI, Codex, LLM, AI 编程]
 description: "本文编译自 OpenAI 工程博客，深入讲解 Codex CLI 的 Agent Loop 实现细节，包括 Prompt 构建、模型推理、工具调用、上下文管理和性能优化。"
 ---
 

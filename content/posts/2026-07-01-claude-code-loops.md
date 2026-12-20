@@ -2,7 +2,7 @@
 title: "Claude Code 官方教你用 Loop：你可能一直卡在最基础那层"
 date: 2026-07-01T10:00:00+08:00
 draft: false
-tags: [Claude Code, Loop Engineering, AI Agent, Anthropic, 长时任务]
+tags: [Claude Code, Loop Engineering, AI Agent, Anthropic, 长时任务, AI 编程]
 description: "Claude Code 官方把 loop 分成四层：交出验证步骤、停止条件、触发时机和整个决策流程，分别对应 Skill、/goal、/loop 与 /schedule 以及 Proactive 流水线，并给出控制 token 消耗的实操建议。"
 ---
 

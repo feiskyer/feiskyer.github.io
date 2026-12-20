@@ -2,7 +2,7 @@
 title: "OpenAI gpt-oss 深度解析"
 date: 2025-08-06T19:22:28+08:00
 draft: false
-tags: [AI, Vibe Coding, OpenAI, 大模型]
+tags: [AI, Vibe Coding, OpenAI, 大模型, AI 编程]
 description: "深度解析 OpenAI 时隔多年重返开源发布的 gpt-oss 系列模型，剖析其采用 Apache 2.0 许可、MoE 架构和原生 MXFP4 量化，让 120B 参数模型在单张 80GB GPU 上运行的技术创新与部署方法。"
 ---
 

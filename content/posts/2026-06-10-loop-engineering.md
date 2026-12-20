@@ -2,7 +2,7 @@
 title: "Loop Engineering 很好，但先想清楚一个问题"
 date: 2026-06-10T10:00:00+08:00
 draft: false
-tags: [AI Agent, Loop Engineering, Claude Code, Codex, 长时任务]
+tags: [AI Agent, Loop Engineering, Claude Code, Codex, 长时任务, AI 编程]
 description: "Loop Engineering 火了，但它到底是什么？本文梳理从 ReAct、Ralph loop 到 Codex /goal 的演进，讲清它与定时任务的区别、独立验证为何是关键，以及上 loop 前你必须想清楚的那个朴素问题：能不能把「做完了」写清楚。"
 ---
 

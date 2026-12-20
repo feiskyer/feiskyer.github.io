@@ -2,7 +2,7 @@
 title: "Claude Code 接入 Github Copilot 模型"
 date: 2025-07-11T14:44:38+08:00
 draft: false
-tags: [AI, Vibe Coding, Claude Code]
+tags: [AI, Vibe Coding, Claude Code, AI 编程]
 description: "教你用公司提供的 GitHub Copilot 订阅直接驱动 Claude Code，既享受最强的 AI 编程体验又省下 Claude API 费用，并说明调用 Copilot 模型的合规性与具体配置方法。"
 ---
 

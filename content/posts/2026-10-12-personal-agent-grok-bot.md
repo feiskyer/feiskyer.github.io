@@ -2,7 +2,7 @@
 title: "拆开 Grok Bot，看看一个 Personal Agent 是怎么工作的"
 date: 2026-10-12T10:00:00+08:00
 draft: false
-tags: [Grok Bot, Personal Agent, Agent, Harness, OpenClaw]
+tags: [Grok Bot, Personal Agent, AI Agent, Agent Harness, OpenClaw]
 description: "拆解 Grok Bot 云端电脑里的 sand-host Agent Harness，从持续对话、前缀缓存省钱、三层记忆系统到消息来源标记与 Auto-review 权限审查，看清 Personal Agent 背后的工作机制，以及选型时该关注的安全边界。"
 ---
 

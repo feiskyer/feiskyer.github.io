@@ -1,7 +1,7 @@
 ---
 title: "Claude Code 从0到1入门指南"
 date: 2025-06-16T12:15:30+08:00
-tags: [AI, Vibe Coding, Claude Code]
+tags: [AI, Vibe Coding, Claude Code, AI 编程]
 draft: false
 faq:
   - question: "Claude Code 是什么？"

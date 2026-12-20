@@ -2,7 +2,7 @@
 title: "关于我"
 date: "2021-01-01"
 layout: "single"
-description: "Feisky - Kubernetes Member, Cloud Native Expert, Author"
+description: "Feisky - AI Agent & AI Infra Engineer, AI Coding Practitioner, Kubernetes Member, Cloud Native Expert, Author"
 type: "about"
 
 bio: |
@@ -11,7 +11,7 @@ bio: |
 social:
   github: "feiskyer"
   twitter: "feisky"
-  weibo: "371069890"
+  xiaohongshu: "57f639a982ec3901c59ebbab"
 
 columns:
   - title: "eBPF 核心技术与实战"
@@ -46,7 +46,7 @@ books:
 talks:
   - title: "What We Learned Securing AI Agents at Scale on Multi-Tenant Kubernetes Clusters"
     event: "KubeCon China 2026"
-    url: "https://www.lfopensource.cn/kubecon-cloudnativecon-openinfra-summit-pytorch-conference-china/program/schedule/?id=1218010"
+    url: "https://www.lfopensource.cn/archive/2026/kubecon-cloudnativecon-openinfra-summit-pytorch-conference-china/program/schedule/?id=1218010"
   - title: "From Data Preparation to Inference: Closing the Lifecycle Gap in AI Infrastructure on Kubernetes"
     event: "ETSI AI Native Open Session 2026"
     url: "https://nfvwiki.etsi.org/index.php?title=2nd_AI_Native_Open_Session_Hosted_by_ETSI_ISG_NFV_%E2%80%93_7_Sep_2026_%E2%80%93_Shanghai"

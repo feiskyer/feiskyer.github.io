@@ -2,7 +2,7 @@
 title: "Claude Code 动态工作流：让 AI 自己写 Harness，这事靠谱吗"
 date: 2026-06-03T10:00:00+08:00
 draft: false
-tags: [Claude Code, AI Agent, 工作流, 多Agent架构, Anthropic]
+tags: [Claude Code, AI Agent, 工作流, 多Agent架构, Anthropic, AI 编程]
 description: "Claude Code 现在能针对具体任务自己写调度脚本，实时生成动态工作流。本文编译自 Anthropic 官方博客，讲清分类路由、扇出合并、对抗验证、锦标赛等六种调度模式，以及大规模重构、深度验证、根因分析等实战场景，还有什么时候完全不需要动用工作流。"
 ---
 

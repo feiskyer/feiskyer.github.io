@@ -2,7 +2,7 @@
 title: "OpenAI Codex 白皮书：怎么让 Codex 工作不断线"
 date: 2026-06-27T10:00:00+08:00
 draft: false
-tags: [AI, Codex, OpenAI, AI Agent, 白皮书, 长时任务, GPT-5.6]
+tags: [AI, Codex, OpenAI, AI Agent, 白皮书, 长时任务, GPT-5.6, AI 编程]
 description: "OpenAI 27 页 Codex 白皮书解读：用持久会话线程、语音输入、实时插话、记忆库、连接器、手机远程操控、线程自动化和可验收的目标，把 Codex 组织成一个长时间不断线的 AI Agent 工作台，并附三个可直接复用的实战循环。"
 ---
 

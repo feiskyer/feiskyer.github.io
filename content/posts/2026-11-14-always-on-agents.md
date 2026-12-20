@@ -2,7 +2,7 @@
 title: "Anthropic 官方指南：搭好常驻 Agent 的架构清单"
 date: 2026-11-14T10:00:00+08:00
 draft: false
-tags: [AI Agent, Anthropic, Agent Harness, Agent Runtime]
+tags: [AI Agent, Anthropic, Agent Harness, Agent Runtime, AI Infra]
 description: "解读 Anthropic 官方指南《Building always-on agents》：常驻 Agent 需要事件收件箱、定时器、记忆系统、权限控制和发件箱五个外围组件，结合 OpenClaw、Grok Bot、Meta Muse 的实践，梳理每个组件的实现细节与常见坑。"
 genre: compilation
 method: opinion

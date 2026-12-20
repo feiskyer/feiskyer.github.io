@@ -2,7 +2,7 @@
 title: "Anthropic 万字长文：AI Agent 评估体系全解析"
 date: 2026-01-12T10:00:00+08:00
 draft: false
-tags: [AI, Agent, 评估, Anthropic, LLM]
+tags: [AI, AI Agent, 评估, Anthropic, LLM]
 description: "本文编译自 Anthropic 工程博客，系统介绍 AI Agent 评估体系的构建方法，包括评估类型、评分器设计、不同类型 Agent 的评估策略以及从 0 到 1 的实操路线图。"
 ---
 

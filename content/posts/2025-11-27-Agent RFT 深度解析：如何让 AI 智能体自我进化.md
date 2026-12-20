@@ -2,7 +2,7 @@
 title: "Agent RFT 深度解析：如何让 AI 智能体自我进化"
 date: 2025-11-27
 draft: false
-tags: [Agent, AI, Vibe Coding, 大模型, MCP]
+tags: [AI Agent, AI, Vibe Coding, 大模型, MCP, AI 编程]
 description: "OpenAI 在 Build Hour 分享的 Agent RFT 强化微调走了一条与人工调 Prompt 完全不同的路，让 Agent 在真实任务中试错、对了奖励错了惩罚，从而自我进化找到最优路径，本文是视频学习笔记与要点梳理。"
 ---
 

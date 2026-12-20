@@ -2,7 +2,7 @@
 title: "Managed Agents 架构拆解：Anthropic 给 Agent 造了一套 K8s"
 date: 2026-04-09T10:00:00+08:00
 draft: false
-tags: [AI Agent, Anthropic, Managed Agents, 架构设计, Kubernetes]
+tags: [AI Agent, Anthropic, Managed Agents, 架构设计, Kubernetes, AI Infra]
 description: "深度解读 Anthropic Managed Agents 架构：把 session、harness、sandbox 三个组件虚拟化成接口，像 Kubernetes 抽象 Pod、Volume、Service 一样实现脑手分离、状态持久化与安全隔离。"
 ---
 

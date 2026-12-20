@@ -32,12 +32,12 @@ enableGitInfo = true
   authorimage = "/images/avatar.jpg"
   themeColor = "theme-base-0d"
   # SEO Configuration
-  description = "极客时间专栏作者，专注于 Kubernetes、AI Infra、AI Agent 领域的深度技术分享，让 AI 成为你的第二大脑"
-  keywords = "Kubernetes,AI Infra,AI Agent,云原生,eBPF,LLM,系统工程,容器,DevOps"
+  description = "Feisky（倪朋飞）的技术博客。Kubernetes 项目维护者、极客时间专栏作者，专注 AI Agent、AI 编程（Claude Code / Codex）与 AI Infra 的工程实践：先动手跑通，再写清楚。"
+  keywords = "AI Agent,Agent Runtime,AI 编程,Claude Code,Codex,AI Infra,Kubernetes,云原生,eBPF"
 
 [params.meta]
-  description = "极客时间专栏作者，专注于 Kubernetes、AI Infra、AI Agent 领域的深度技术分享，让 AI 成为你的第二大脑"
-  keywords = "Kubernetes,AI Infra,AI Agent,云原生,eBPF,LLM,系统工程,容器,DevOps"
+  description = "Feisky（倪朋飞）的技术博客。Kubernetes 项目维护者、极客时间专栏作者，专注 AI Agent、AI 编程（Claude Code / Codex）与 AI Infra 的工程实践：先动手跑通，再写清楚。"
+  keywords = "AI Agent,Agent Runtime,AI 编程,Claude Code,Codex,AI Infra,Kubernetes,云原生,eBPF"
 
 [params.seo]
   # Default image for OpenGraph and Twitter Cards (place image in static/images/)
@@ -60,10 +60,22 @@ enableGitInfo = true
     placename = "Shanghai"
     position = "31.2304;121.4737"
 
+# Person schema（layouts/partials/seo/schema.html）：实体对齐用
+[params.person]
+  alternateName = ["Feisky", "feiskyer", "倪朋飞"]
+  jobTitle = "AI Agent & AI Infra Engineer, Kubernetes Maintainer"
+  knowsAbout = ["AI Agent", "Agent Runtime", "AI 编程", "Claude Code", "Codex", "AI Infrastructure", "Kubernetes", "Cloud Native", "eBPF"]
+  sameAs = [
+    "https://www.xiaohongshu.com/user/profile/57f639a982ec3901c59ebbab",
+    "https://github.com/feiskyer/kubernetes-handbook",
+    "https://kubernetes.feisky.xyz",
+    "https://time.geekbang.org/column/intro/100020901",
+    "https://time.geekbang.org/column/intro/100104501",
+  ]
+
 [params.social]
 	twitter = "feisky"
 	github = "feiskyer"
-	weibo = "371069890"
   # gravatar = "feiskyer@gmail.com"
 
 [sitemap]

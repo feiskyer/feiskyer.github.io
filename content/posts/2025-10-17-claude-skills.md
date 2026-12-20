@@ -2,7 +2,7 @@
 title: "Claude Skills 来了：给 AI 装上专业“技能包”"
 date: 2025-10-17T19:00:00+08:00
 draft: false
-tags: [AI, Vibe Coding, Claude Code, MCP]
+tags: [AI, Vibe Coding, Claude Code, MCP, AI 编程]
 description: "解析 Anthropic 推出的 Claude Skills，讲清 SKILL.md、参考文档与可执行代码的组成，以及渐进式披露如何省 Token，并演示在 Claude 应用、API 和 Claude Code 中的用法。"
 faq:
   - question: "Claude Skills 是什么？"

@@ -2,7 +2,7 @@
 title: "Claude Code 也有 /goal 了，跟 Codex 的有什么不一样"
 date: 2026-05-13T10:00:00+08:00
 draft: false
-tags: [Claude Code, /goal, Codex, Ralph Loop, AI Agent, 长时任务]
+tags: [Claude Code, /goal, Codex, Ralph Loop, AI Agent, 长时任务, AI 编程]
 description: "Claude Code 新增 /goal 命令，靠一个独立小模型评估任务是否真的完成，从而实现无人值守跑长任务。本文详细拆解它的实现原理和 Stop hook 机制，并与 Ralph Loop、Codex /goal 做对比，附具体使用技巧和踩坑经验。"
 ---
 

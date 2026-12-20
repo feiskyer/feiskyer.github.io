@@ -1,7 +1,7 @@
 ---
 title: "一个 Claude Skill，解决 AI 编程最头疼的问题"
 date: 2025-12-01
-tags: [AI, Claude Code, Claude Skill, AI Agent]
+tags: [AI, Claude Code, Claude Skill, AI Agent, AI 编程]
 draft: false
 description: "Claude Code 在长时任务中常出现记忆丢失、上下文窗口受限和会话切换丢进度的问题，本文从 Compaction 压缩机制讲清 AI 为何失忆，并分享用一个 Claude Skill 解决大批量查询验证任务的实战思路。"
 ---

@@ -2,7 +2,7 @@
 title: "Codex /goal 上线后，我把 Ralph loop 卸了"
 date: 2026-05-08T10:00:00+08:00
 draft: false
-tags: [AI, Codex, GPT-5.5, AI Agent, 长时任务, Ralph Loop]
+tags: [AI, Codex, GPT-5.5, AI Agent, 长时任务, Ralph Loop, AI 编程]
 description: "Codex 新增的 /goal 命令搭配 GPT-5.5，让长时任务第一次变得丝滑可托付。本文解析 /goal 状态持久化、权限控制、自审注入的三层设计，对比 Ralph loop 的痛点，并分享适合跑 Goal 的任务类型与工作流。"
 ---
 

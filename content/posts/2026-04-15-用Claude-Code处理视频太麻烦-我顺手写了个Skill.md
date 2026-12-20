@@ -2,7 +2,7 @@
 title: "用 Claude Code 处理视频太麻烦,我顺手写了个 Skill"
 date: 2026-04-15T10:00:00+08:00
 draft: false
-tags: [Claude Code, Skills, 视频处理, AI 工具]
+tags: [Claude Code, Skills, 视频处理, AI 工具, AI 编程]
 description: "介绍开源项目 video-skills：用 Claude Code 一句话完成视频下载、字幕转录和自动配音。详解 download-video、transcribe-video、narrate-video 三个 Skill 的安装方法与两个实战场景，让处理 YouTube、Bilibili 等平台视频变得轻松高效。"
 ---
 

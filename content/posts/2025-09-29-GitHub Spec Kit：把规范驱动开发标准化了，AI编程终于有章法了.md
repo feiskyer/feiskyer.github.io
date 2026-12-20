@@ -2,7 +2,7 @@
 title: "GitHub Spec Kit 把规范驱动开发标准化了，AI 编程终于有章法了"
 date: 2025-09-29T22:20:28+08:00
 draft: false
-tags: [AI, Vibe Coding, Codex, Claude Code]
+tags: [AI, Vibe Coding, Codex, Claude Code, AI 编程]
 description: "介绍 GitHub 拥有 27k 星标的 Spec Kit，它通过 Constitution、Specify、Plan、Tasks、Implement 等标准化步骤把规范驱动开发标准化，解决 AI 编程凭运气、代码偏离意图的 vibe-coding 危机。"
 ---
 

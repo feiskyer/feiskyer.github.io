@@ -2,7 +2,7 @@
 title: "从 Claude 全面迁到 GPT-6 + Codex，踩完坑之后的经验分享"
 date: 2026-09-22T10:00:00+08:00
 draft: false
-tags: [Codex, GPT-6, Skills, 提示词, Agent]
+tags: [Codex, GPT-6, Skills, 提示词, AI Agent, AI 编程]
 description: "从 Claude Code 迁到 Codex 和 GPT-6 Astra 后的十条踩坑经验：指令范围失控、子 Agent 假装完成、429 不重试、旧规则过度约束等。分享如何精简 AGENTS.md、收窄 Skill 描述、明确授权安全工作流，让模型审计自己的规则，并注意跨模型兼容性。"
 ---
 

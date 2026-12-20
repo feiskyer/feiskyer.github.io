@@ -1,7 +1,7 @@
 ---
 title: "Claude Code 系统提示词赏析"
 date: 2025-06-24T18:36:02+08:00
-tags: [AI, Vibe Coding, Claude Code]
+tags: [AI, Vibe Coding, Claude Code, AI 编程]
 draft: false
 description: "深入赏析 Claude Code 的系统提示词，逐段解读其作为交互式 CLI 工具的身份定义、防御性安全原则和行为准则，帮助你理解其设计思路并学会更高效地与 AI 编程助手协作。"
 ---

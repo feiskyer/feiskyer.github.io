@@ -2,7 +2,7 @@
 title: "Claude Code 在大型代码库里到底怎么用？Anthropic 给出了官方答案"
 date: 2026-05-16T10:00:00+08:00
 draft: false
-tags: [Claude Code, Anthropic, 大型代码库, Harness, AI 编程]
+tags: [Claude Code, Anthropic, 大型代码库, Agent Harness, AI 编程]
 description: "Anthropic 官方博客系统讲解在大型代码库里用好 Claude Code 的方法论：agentic search、CLAUDE.md 分层、Hooks、Skills、Plugins、LSP、MCP、Subagent 七件套，以及配置随模型升级瘦身与组织落地。"
 ---
 

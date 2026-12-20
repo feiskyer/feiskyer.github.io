@@ -2,7 +2,7 @@
 title: "Gemini CLI 降智原因及解决方法"
 date: 2025-07-06T14:16:05+08:00
 draft: false
-tags: [AI, Vibe Coding]
+tags: [AI, Vibe Coding, AI 编程]
 description: "分析 Gemini CLI 从 2.5 Pro 悄悄降级到 Flash 导致生成质量下降的智能路由机制，剖析任务复杂度评估、慢响应监控等触发条件，并给出保持 Pro 模型的验证解决方案。"
 ---
 

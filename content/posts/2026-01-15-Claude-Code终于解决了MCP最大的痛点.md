@@ -2,7 +2,7 @@
 title: "Claude Code 终于解决了 MCP 最大的痛点"
 date: 2026-01-15T10:00:00+08:00
 draft: false
-tags: [AI, Claude Code, MCP, AI Agent]
+tags: [AI, Claude Code, MCP, AI Agent, AI 编程]
 description: "Claude Code 新增 MCP Tool Search，用懒加载解决 MCP 工具定义预先占满上下文窗口的老问题。本文解析工具搜索的触发阈值与工作流程，对比 Skills 与 MCP 的分工差异，并给出 MCP 服务器开发者打磨 server instructions 的建议。"
 ---
 

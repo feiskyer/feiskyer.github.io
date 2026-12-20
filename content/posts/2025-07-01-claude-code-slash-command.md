@@ -1,7 +1,7 @@
 ---
 title: "掌握 Claude Code / 命令：让 AI 成为你的开发利器"
 date: 2025-07-01T19:17:01+08:00
-tags: [AI, Vibe Coding, Claude Code]
+tags: [AI, Vibe Coding, Claude Code, AI 编程]
 draft: false
 description: "详解 Claude Code 斜杠命令的用法，覆盖账户环境、项目内存、开发调试等内置命令，以及自定义命令的作用域划分与参数传递，帮你把重复的开发流程沉淀成一条可复用的命令。"
 faq:

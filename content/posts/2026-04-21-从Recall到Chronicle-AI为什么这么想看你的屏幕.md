@@ -2,7 +2,7 @@
 title: "从 Recall 到 Chronicle：AI 为什么这么想看你的屏幕?"
 date: 2026-04-21T10:00:00+08:00
 draft: false
-tags: [Codex, Claude Code, AI 记忆, Chronicle, Auto Memory]
+tags: [Codex, Claude Code, AI 记忆, Chronicle, Auto Memory, AI 编程]
 description: "从微软 Recall 到 OpenAI Codex 的 Chronicle，AI 为何执着于持续截取你的屏幕？本文对比 Chronicle 的读屏记忆与 Claude Code 的 Auto Memory 两条路线，剖析上下文争夺战背后的隐私风险与产品逻辑。"
 ---
 

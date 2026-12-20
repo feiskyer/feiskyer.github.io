@@ -244,6 +244,7 @@ main:focus { outline: none; }
 .page__head { margin-bottom: clamp(2.5rem, 6vw, 4rem); }
 .page__head h1 { font-weight: 900; font-size: clamp(2.125rem, 1.4rem + 3.2vw, 3.5rem); line-height: 1.25; }
 .page__head p { max-width: var(--measure); margin-top: 1rem; color: var(--mute); }
+.term__intro { max-width: var(--measure); margin-top: 1.5rem; }
 .page__head p a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.25em; }
 
 .crumbs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; color: var(--mute); font-size: 0.875rem; }

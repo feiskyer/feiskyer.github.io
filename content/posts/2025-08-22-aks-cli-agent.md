@@ -2,7 +2,7 @@
 title: "AKS发布首个K8S AI Agent，Kubernetes运维进入智能时代"
 date: 2025-08-22T22:20:28+08:00
 draft: false
-tags: [AI, MCP, Kubernetes, Agent]
+tags: [AI, MCP, Kubernetes, AI Agent]
 description: "AKS 团队在 KubeCon India 发布了首个 Kubernetes AI Agent，也就是 AKS CLI Agent，它基于开源 HolmesGPT 和 AKS MCP 服务构建，把安全智能的 Agentic 运维诊断工作流直接带到终端。"
 ---
 

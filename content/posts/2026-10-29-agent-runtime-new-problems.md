@@ -2,7 +2,7 @@
 title: "Agent 怎么大规模安全地跑起来？从 Anthropic 平台负责人点名的四个新问题说起"
 date: 2026-10-29T10:00:00+08:00
 draft: false
-tags: [AI Agent, Agent Runtime, Anthropic, Sandbox, CetiRun]
+tags: [AI Agent, Agent Runtime, Anthropic, Sandbox, CetiRun, AI Infra]
 description: "从 Anthropic 平台工程负责人 Katelyn Lesse 点名的新问题出发，结合 Agent Runtime 平台 CetiRun 的实践，讲清 Agent 大规模安全运行绕不开的四件事：Kata Sandbox 隔离、Agent 独立身份与授权、监控审计，以及基于 Kubernetes 的规模扩展。"
 ---
 

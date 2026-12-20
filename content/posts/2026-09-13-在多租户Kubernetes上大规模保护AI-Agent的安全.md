@@ -2,7 +2,7 @@
 title: "在多租户 Kubernetes 集群上大规模安全部署 AI Agent"
 date: 2026-09-13T20:00:00+08:00
 draft: false
-tags: [AI Agent, Kubernetes, AKS, Agent Runtime, 安全, KubeCon]
+tags: [AI Agent, Kubernetes, AKS, Agent Runtime, 安全, KubeCon, AI Infra]
 description: "KubeCon China 2026 分享文字版：在 AKS 多租户集群上大规模安全运行 AI Agent，解析 Harness 与 Runtime 分层设计，以及 Kata VM 沙箱、独立 Agent ID、网络可达性控制、Skill Marketplace 和 AI Gateway 等治理经验。"
 ---
 

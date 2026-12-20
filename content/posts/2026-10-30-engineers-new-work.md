@@ -2,7 +2,7 @@
 title: "Anthropic 平台负责人这篇文章，写给担心被 AI 替代的工程师。"
 date: 2026-10-30T10:00:00+08:00
 draft: false
-tags: [AI Agent, Agent Runtime, Anthropic, Codex, CetiRun]
+tags: [AI Agent, Agent Runtime, Anthropic, Codex, CetiRun, AI 编程]
 description: "担心被 AI 替代的工程师，可以看看 Anthropic 平台负责人 Katelyn Lesse 给出的新问题清单。结合 Faros AI、DORA 报告数据和 CetiRun 实践，聊聊 Agent 时代的隔离、身份、监控与基础设施，为什么这些老功夫反而更值钱。"
 method: opinion
 ---

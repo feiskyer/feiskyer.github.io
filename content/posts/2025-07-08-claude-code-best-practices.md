@@ -2,7 +2,7 @@
 title: "Claude Code 最佳实践和使用技巧"
 date: 2025-07-08T20:18:53+08:00
 draft: false
-tags: [AI, Vibe Coding, Claude Code]
+tags: [AI, Vibe Coding, Claude Code, AI 编程]
 description: "系统分享 Claude Code 的最佳实践与使用技巧，从初始化配置、编写 CLAUDE.md 核心配置文件讲起，涵盖自定义命令、上下文管理等实用方法，帮你充分释放这款 AI 编程助手的效率。"
 ---
 

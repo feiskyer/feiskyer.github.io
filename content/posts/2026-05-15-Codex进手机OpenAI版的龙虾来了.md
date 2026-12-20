@@ -2,7 +2,7 @@
 title: "Codex 进手机：OpenAI 版的龙虾来了"
 date: 2026-05-15T10:00:00+08:00
 draft: false
-tags: [AI Agent, Codex, OpenClaw, Claude Code, 异步编程]
+tags: [AI Agent, Codex, OpenClaw, Claude Code, 异步编程, AI 编程]
 description: "OpenAI 发布 Codex Mobile 预览版，让 ChatGPT 手机端远程接管本地 Codex 桌面客户端。本文详解连接配置流程，并对比 Claude Code Remote Control 的架构与用量差异，聊聊移动端异步编程的真正价值。"
 ---
 

@@ -2,7 +2,7 @@
 title: "OpenAI承认Chat API是周末草台班子产品，是时候切换到 Responses API了"
 date: 2025-09-29T20:20:28+08:00
 draft: false
-tags: [AI, Vibe Coding, Codex, OpenAI]
+tags: [AI, Vibe Coding, Codex, OpenAI, AI 编程]
 description: "OpenAI 承认 Chat Completions API 是仓促赶出的草台产品，推出全新 Responses API 作为下一代方案，原生支持推理状态保持与多模态交互，缓存利用率提升 40-80%，本文详解其设计动机、技术优势与迁移要点。"
 ---
 

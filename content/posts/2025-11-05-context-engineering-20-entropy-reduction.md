@@ -2,7 +2,7 @@
 title: "上海交大 28 页论文：Context Engineering 2.0 的本质是“熵减”"
 date: 2025-11-05T19:00:00+08:00
 draft: false
-tags: [Agent, AI, Vibe Coding, 大模型]
+tags: [AI Agent, AI, Vibe Coding, 大模型, AI 编程]
 description: "解读上海交大 28 页论文《Context Engineering 2.0》，从熵减这一全新视角阐释上下文工程的本质是弥合人机认知差距，回溯二十年发展历程，说明写 Prompt、调 RAG、设计 Agent 其实都在帮机器理解人的意图。"
 ---
 

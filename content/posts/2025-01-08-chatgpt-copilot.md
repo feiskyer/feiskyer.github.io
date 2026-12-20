@@ -2,7 +2,7 @@
 title: "推荐一款 VSCode AI 插件：Chatgpt Copilot"
 date: 2025-01-08T20:30:51+08:00
 draft: false
-tags: [AI, Copilot]
+tags: [AI, Copilot, AI 编程]
 description: "开源 VSCode 插件 ChatGPT Copilot 下载量已突破 40 万，在侧边栏提供类 ChatGPT 的聊天式 AI 编程助手，支持接入 OpenAI、Claude 等多种主流大模型，并允许在对话中添加文件和图片作为上下文，本文介绍它的核心功能与安装配置方法。"
 ---
 

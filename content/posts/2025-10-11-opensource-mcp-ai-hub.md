@@ -2,7 +2,7 @@
 title: "Vibe Coding 了一个 MCP AI Hub，给你的 AI Agent 一键接入 100+ AI 模型"
 date: 2025-10-11T19:00:00+08:00
 draft: false
-tags: [Agent, AI, MCP, Claude Code, Vibe Coding]
+tags: [AI Agent, AI, MCP, Claude Code, Vibe Coding, AI 编程]
 description: "开源项目 MCP AI Hub 通过 LiteLLM 把 Claude Code、Codex 等 Agent 工具一键接入 100+ AI 模型，只需在配置文件里填好 API Key，就能在同一工具里自由切换 OpenAI、Anthropic、Google 各家模型，本文分享项目由来与使用方法。"
 ---
 
