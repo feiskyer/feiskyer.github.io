@@ -1,4 +1,371 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>AI Infra | Feisky</title><link>https://feisky.xyz/tags/ai-infra/</link><description>极客时间专栏作者，专注于 Kubernetes、AI Infra、AI Agent 领域的深度技术分享，让 AI 成为你的第二大脑</description><generator>Hugo 0.170.1</generator><language>zh-CN</language><managingEditor>Pengfei Ni</managingEditor><webMaster>Pengfei Ni</webMaster><lastBuildDate>Wed, 18 Nov 2026 11:51:19 +0000</lastBuildDate><atom:link href="https://feisky.xyz/tags/ai-infra/index.xml" rel="self" type="application/rss+xml"/><item><title>从数据准备到推理：用 TauGrid 补上 Kubernetes AI 基础设施的生命周期缺口</title><link>https://feisky.xyz/posts/2026-09-13-kubecon-taugrid-%E6%BC%94%E8%AE%B2%E6%96%87%E5%AD%97%E7%89%88/</link><pubDate>Sun, 13 Sep 2026 20:00:00 +0800</pubDate><dc:creator>Pengfei Ni</dc:creator><category>AI Infra</category><category>Kubernetes</category><category>GPU</category><category>Kueue</category><category>KubeRay</category><category>TauGrid</category><category>KubeCon</category><category>开源</category><guid>https://feisky.xyz/posts/2026-09-13-kubecon-taugrid-%E6%BC%94%E8%AE%B2%E6%96%87%E5%AD%97%E7%89%88/</guid><description>&lt;p&gt;在上篇&lt;a href="https://feisky.xyz/posts/2026-09-01-taugrid%E6%AD%A3%E5%BC%8F%E5%BC%80%E6%BA%90/"&gt;《开源 TauGrid：Kubernetes 上的云原生 GPU 基础设施》&lt;/a&gt;中，我介绍了 TauGrid 的由来，包括 TauGrid 是什么、怎么安装使用以及怎么跑第一个任务等。那篇文章的主要内容是快速上手，很多设计上的取舍没有展开。&lt;/p&gt;</description><content:encoded><![CDATA[<p>在上篇<a href="/posts/2026-09-01-taugrid%E6%AD%A3%E5%BC%8F%E5%BC%80%E6%BA%90/">《开源 TauGrid：Kubernetes 上的云原生 GPU 基础设施》</a>中，我介绍了 TauGrid 的由来，包括 TauGrid 是什么、怎么安装使用以及怎么跑第一个任务等。那篇文章的主要内容是快速上手，很多设计上的取舍没有展开。</p>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>AI Infra | Feisky</title><link>https://feisky.xyz/tags/ai-infra/</link><description>Feisky（倪朋飞）的技术博客。Kubernetes 项目维护者、极客时间专栏作者，专注 AI Agent、AI 编程（Claude Code / Codex）与 AI Infra 的工程实践：先动手跑通，再写清楚。</description><generator>Hugo 0.172.4</generator><language>zh-CN</language><managingEditor>Pengfei Ni</managingEditor><webMaster>Pengfei Ni</webMaster><lastBuildDate>Sun, 20 Dec 2026 01:07:44 +0000</lastBuildDate><atom:link href="https://feisky.xyz/tags/ai-infra/index.xml" rel="self" type="application/rss+xml"/><item><title>CetiRun 正式开源：面向多用户常驻 AI Agent 的 Kubernetes 运行时</title><link>https://feisky.xyz/posts/2026-11-24-cetirun-open-source/</link><pubDate>Tue, 24 Nov 2026 10:00:00 +0800</pubDate><dc:creator>Pengfei Ni</dc:creator><category>AI Agent</category><category>Agent Runtime</category><category>Kubernetes</category><category>AKS</category><category>CetiRun</category><category>开源</category><category>AI Infra</category><guid>https://feisky.xyz/posts/2026-11-24-cetirun-open-source/</guid><description>&lt;p&gt;九月份的时候，我发过一篇 KubeCon China 2026 的分享文字版&lt;a href="https://mp.weixin.qq.com/s/x8g9VRq4DTj4ZzJFluApNQ"&gt;《在多租户 Kubernetes 集群上大规模安全部署 AI Agent》&lt;/a&gt;，介绍了我们在 AKS 上搭建的多租户 Agent 平台，也在文末提到计划把这套核心能力完整开源。今天算是来还愿了，这套系统已经以 CetiRun 的名字正式开源。&lt;/p&gt;</description><content:encoded><![CDATA[<p>九月份的时候，我发过一篇 KubeCon China 2026 的分享文字版<a href="https://mp.weixin.qq.com/s/x8g9VRq4DTj4ZzJFluApNQ">《在多租户 Kubernetes 集群上大规模安全部署 AI Agent》</a>，介绍了我们在 AKS 上搭建的多租户 Agent 平台，也在文末提到计划把这套核心能力完整开源。今天算是来还愿了，这套系统已经以 CetiRun 的名字正式开源。</p>
+<p>个人在笔记本上跑一个 AI Agent 并不复杂，自己启动、盯着它干活、用完合上电脑就行。但团队真正想用的是另一类 Agent：它们需要连续运行几周，接入真实的代码仓库和云资源，人在下班离线以后还要继续推进任务。</p>
+<p>当一个组织里几十甚至上百位工程师都需要这样的常驻 Agent 时，孤立的本机方案就撑不住了。隔离、身份、凭据、预算和日常运维等会立刻成为组织团队要解决的首要问题。</p>
+<p>我们开源 CetiRun 就是为了把这些问题收进一套统一的基础设施里。CetiRun 是一个运行在 Kubernetes 上的自托管开源 Agent Runtime，支持直接运行 Hermes、OpenClaw 等各种内置 Agent，也支持接入团队自己的自定义 Agent。</p>
+<p>仓库里已经内置了 Claude Code、Codex CLI、GitHub Copilot CLI、Pi Agent 和 VS Code Server 的接入示例。在 CetiRun 上，每个 Agent 都有独立的 Namespace、默认基于 Kata VM 的隔离环境、持久化数据卷和专属的 AI Token，外部服务的凭据则由独立的 Broker 保管，不进入 Agent 容器。</p>
+<p>CetiRun 采用 MIT 协议开源，代码已经发布在 GitHub 的 <code>Azure/cetirun</code> 仓库，容器镜像和 Helm Chart 直接托管在 Microsoft Container Registry（MCR），完整文档也已经上线。今天的文章，我就来介绍一下 CetiRun 的定位、工作原理以及快速上手指南。</p>
+<h2 id="cetirun-是什么">CetiRun 是什么</h2>
+<p>在九月份那篇文章里我提到过一个判断：Agent 的运行逻辑和运行治理应该拆成两层。上层是 Agent Harness，也就是理解任务、规划步骤和调用工具的循环，Hermes、OpenClaw、Claude Code、Codex 以及各团队自研的 Agent 都属于这一层。</p>
+<p>下层则是 Agent Runtime，负责解决这些 Agent 如何在共享基础设施上长期、可控、安全地运行。CetiRun 只做下面这一层，它不是新的 Agent 框架，也不是大模型，对上层的 Harness 保持中立。</p>
+<p><img
+  src="/images/2026-11-24-cetirun-open-source-harness-vs-runtime.png"
+  alt="Harness vs Runtime"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>之所以要把隔离、网络策略、准入检查、模型网关和凭据代理全部放到 Agent 外面，是因为我们在实践中发现，任何写在提示词或 Harness 权限配置里的约束，只要 Agent 自己够得着，聪明的模型总能写段脚本绕过去。提示词和配置仍然可以用来引导行为，但它们不能充当安全边界，这也就是我们把治理能力下沉到 Runtime 层的原因。</p>
+<p>具体到实际使用，CetiRun 同时服务普通用户和平台团队两类角色。</p>
+<p>对普通用户，CetiRun 提供一个自服务 Portal。大家用 Entra ID 登录后，就可以创建属于自己的 Agent，默认是 Hermes，也支持 OpenClaw 或平台管理员审批过的自定义 Agent。</p>
+<p>只有所有者本人能打开对应 Agent 的 Web UI、浏览器终端和远程桌面。关掉浏览器后 Agent 仍留在集群里继续运行，文件和记忆保存在独立的持久化卷中，重启、暂停或升级都不会丢失。</p>
+<p>对平台团队，CetiRun 以 Kubernetes Operator 搭配一组共享服务的方式，运行在团队自己管理的 AKS 集群和 Azure 订阅里。Operator 负责把每个 Agent 的声明落地成独立的 Namespace、Pod 和安全边界。</p>
+<p>AI Gateway、Agent Identity Broker 和 Connections MCP 则统一承接所有 Agent 的模型调用与外部账号授权。默认开启的运维 Agent CetiAdmin 同样运行在 CetiRun 之上，用来辅助排查平台异常。</p>
+<p>CetiRun 的整体架构如下图所示：</p>
+<p><img
+  src="/images/2026-11-24-cetirun-open-source-architecture.png"
+  alt="CetiRun 整体架构"
+  loading="lazy"
+  decoding="async"
+/></p>
+<h2 id="工作原理">工作原理</h2>
+<p>CetiRun 背后是一套原生的 Kubernetes 控制面。用户在界面上的创建操作和管理员配置的策略规则，最终都会写成集群级的自定义资源，由 Operator 持续协调集群状态使其与声明保持一致。</p>
+<h3 id="核心资源模型">核心资源模型</h3>
+<p>为了把用户自助创建、团队共享配置和安全治理串联起来，CetiRun 在 <code>cetirun.microsoft.com/v1alpha1</code> API 组下引入了四个集群级 CRD：</p>
+<ul>
+<li><code>Agent</code> 描述单个实例，包括所有者、Harness 类型或自定义镜像、所属 Team 与 Sandbox、模型访问来源以及暂停恢复等生命周期配置。</li>
+<li><code>Team</code> 管理一组 Agent 共享的上下文、共享 Skills 以及团队级 Smart Routing 模型路由；需要严格管控的 Team 还可以绑定一份 <code>AgentPolicy</code> 和允许使用的 <code>Sandbox</code>。</li>
+<li><code>AgentPolicy</code> 定义 Agent 的具体约束，覆盖允许使用的 Harness 类型、共享模型名单、AI Token 预算与速率限制、只读文件系统、网络出入口以及身份策略等等。</li>
+<li><code>Sandbox</code> 定义底层执行规格，包括隔离类型、CPU 和内存资源以及持久化卷规格等。</li>
+</ul>
+<p>基于这四个资源，CetiRun 里的 Agent 分为两条运行路径。如果创建时不选 Team，或者所选 Team 没有绑定策略，实例按标准 Agent 路径运行，遵循集群的部署默认值（默认值由管理员设定）。</p>
+<p>如果加入绑定了策略的 Team，实例则进入受治理的 Sandbox Agent 路径，受 <code>AgentPolicy</code> 和 <code>Sandbox</code> 约束。四个资源之间的关系与两条路径的区别如下图所示：</p>
+<p><img
+  src="/images/2026-11-24-cetirun-open-source-crd-model.png"
+  alt="四个核心 CRD 与两类运行路径"
+  loading="lazy"
+  decoding="async"
+/></p>
+<h3 id="隔离与访问控制">隔离与访问控制</h3>
+<p>一个具体的 Agent 是怎么从声明变成隔离运行的实例的呢？当用户 <code>alice</code> 在 Portal 里创建一个 Hermes 实例时，Portal 会向 Kubernetes API 写入一份 <code>Agent</code> 资源：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">cetirun.microsoft.com/v1alpha1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">Agent</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">metadata</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">alice</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">user</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l">alice</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="l">Alice Example</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l">hermes</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">gatewayTokenSecretRef</span><span class="p">:</span><span class="w"> </span><span class="l">gateway-token</span><span class="w">
+</span></span></span></code></pre></div><p>Operator 监听到这份资源后，会自动为它协调出一整套独立对象，包括专属命名空间 <code>cetirun-alice</code>、单副本 StatefulSet、持久化数据卷（默认 100Gi）、NetworkPolicy、入口路由 <code>https://&lt;domain&gt;/ui/alice/</code> 以及这台 Agent 独占的 AI Gateway 虚拟 Key。</p>
+<p>用户暂停 Agent 时，Operator 会把 StatefulSet 副本数缩容到零并保留数据卷，恢复后直接接续此前的文件和上下文。</p>
+<p>实例跑起来之后，隔离和访问边界全部落在容器外面。默认情况下，Agent Pod 使用 <code>kata-vm-isolation</code> RuntimeClass，让 Harness、工具和下载的代码都运行在独立的 Kata 虚拟机中，不与宿主机共享内核，就算误删了目录也只影响自己那份数据卷。</p>
+<p>在网络和接入层面，CetiRun 同时加了三道控制：</p>
+<ul>
+<li>出站网络方面，默认 NetworkPolicy 允许访问公网 IPv4，但会直接封禁私网段和链路本地地址，包括云主机元数据地址 <code>169.254.169.254</code>。</li>
+<li>集群运维入口方面，每个 Agent 命名空间默认会生成一条 <code>ValidatingAdmissionPolicy</code>，拒绝针对该命名空间的 <code>kubectl exec</code> 连接。</li>
+<li>用户访问入口方面，Istio Ingress Gateway 上的过滤器在 OAuth2 Proxy 完成 Entra ID 登录后，会向 Portal 的内部鉴权端口核对当前登录用户是不是该 Agent 的所有者。Portal 比对的是经过校验的 Entra 租户 ID 和对象 ID，非所有者请求直接返回 HTTP 403。</li>
+</ul>
+<h3 id="模型与凭据管理">模型与凭据管理</h3>
+<p>长期运行的 Agent 有两类高风险高成本操作：一是调用大模型，二是代表人去操作外部系统。CetiRun 的做法是把这两类调用的真实密钥和长期凭据全部留在 Agent 外面。</p>
+<p>模型调用统一走 AI Gateway。上游大模型提供商的 API Key 只保存在网关侧，Agent 拿到的是一把绑定到自身实例的虚拟 Key，上面记录了允许访问的模型列表、月度预算以及速率限制。</p>
+<p>月度预算每月 1 号重置，花光后网关会直接返回 HTTP 402 拒绝后续请求。AI Gateway 还支持按复杂度做 Smart Routing，把简单请求路由到更便宜的模型，把复杂推理交给更强的模型，降低长期运行的模型开销。</p>
+<p>如果用户想使用自己的 GitHub Copilot 订阅，CetiRun 会为对应 Agent 拉起一个独立的 Copilot 代理。登录态存在代理侧，只有用户自己的 Agent 能够使用这个订阅的模型。</p>
+<p>外部账号凭据则分场景处理。如果直接把用户本人的 Token 塞进 Agent 容器，Agent 就会拿到用户的全部权限，审计日志里也分不清哪步是人做的、哪步是 Agent 做的。</p>
+<p>针对 Azure 资源访问，CetiRun 支持为每个实例分配独立的 Microsoft Entra Agent Identity。它初始没有任何权限，由资源所有者按需授权，Azure 审计日志里也会直接显示该 Agent 为调用方。</p>
+<p>针对 GitHub、Gmail 和 Google Calendar 等外部服务，所有者在 Portal 里将账号连接到指定 Agent，加密后的凭据由 Agent Identity Broker 保管（密钥受 Azure Key Vault 保护）。</p>
+<p>Agent 需要操作这些服务时，通过 Connections MCP 发起调用，再由 Broker 签发短期 Token 交给 Connections MCP 代为访问，长期凭据始终不进入 Agent 容器。</p>
+<p>整个数据面的控制边界如下图所示：</p>
+<p><img
+  src="/images/2026-11-24-cetirun-open-source-request-and-credentials.png"
+  alt="单 Agent 请求路径与四道外置边界"
+  loading="lazy"
+  decoding="async"
+/></p>
+<h3 id="团队策略与-skill-共享">团队策略与 Skill 共享</h3>
+<p>前面提到的默认隔离和网关能力对每个标准 Agent 都生效。那如果某个研发或研究团队需要更严格的成本、模型和网络管控，应该怎么配置呢？CetiRun 通过 policy-bound Team 提供了按需加入的治理机制。</p>
+<p>平台管理员在 Portal 或 Kubernetes 中创建一份 <code>AgentPolicy</code> 和对应的 <code>Sandbox</code>，再把它们绑定到某个 <code>Team</code> 上。用户创建 Agent 时可以自由选择加入该 Team，也可以不选任何 Team，因此策略只对加入受策略约束 Team 的 Agent 生效。</p>
+<p>下面这份 <code>AgentPolicy</code> 限制该团队只能使用 OpenClaw 和一个指定的共享模型，单实例月预算封顶 100 美元，并强制开启只读根文件系统：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">cetirun.microsoft.com/v1alpha1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">AgentPolicy</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">metadata</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">research</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">harnesses</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">allowed</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="l">openclaw]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">modelAccess</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">sharedModels</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">allowed</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="l">example-model]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">gatewayBudget</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">defaultMonthlyUSD</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;100&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">maxMonthlyUSD</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;100&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">security</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">readOnlyRootFilesystem</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+</span></span></span></code></pre></div><p>Operator 会把策略里的网络规则编译成 <code>CiliumNetworkPolicy</code>，同时把预算和速率限制同步到该 Agent 的 AI Gateway 虚拟 Key 上。所有针对这四个资源的写入，也会经过 Sandbox Admission Webhook 校验。</p>
+<p>团队协作还有一块很常见的问题是 Skill 和记忆的边界。通过可选的 Skill Marketplace 组件，受策略约束的 Team 可以从 Git 仓库将评审通过的 Skill 发布为不可变版本，只读挂载给团队里的 Agent 使用。</p>
+<p>与此同时，每个 Agent 的私有 Memory 仍然保存在各自的持久化卷里，不会在团队内部共享。团队共享的是经过验证的方法，而不是私人的对话状态。</p>
+<h2 id="快速上手">快速上手</h2>
+<p>CetiRun 提供了一整套平台级部署 Helm Charts。安装平台前，集群需要准备几项基本条件：</p>
+<ul>
+<li>Kubernetes 1.37 及以上版本，以及带有外部入口网关的托管 Istio。</li>
+<li>Kata 节点池、Cilium 网络插件以及 Workload Identity。</li>
+<li>用于 Portal 登录的 Microsoft Entra ID 应用，以及供 AI Gateway 对接的上游模型接口和 API Key。</li>
+</ul>
+<p>仓库的 <code>infra/cluster</code> 目录提供了创建 AKS 集群的 Bicep 模板，部署前务必先根据自己的预算和配额修改参数文件。</p>
+<p>准备好前置依赖后，可以通过 MCR 上公开的 Helm Chart <code>cetirun-platform</code> 一次性安装 Operator、Portal、AI Gateway 以及 Connections MCP 等所有 CetiRun 组件：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">helm install cetirun-platform oci://mcr.microsoft.com/aks/ai-runtime/cetirun/helm/cetirun-platform <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --namespace cetirun-system <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --values platform-values.yaml
+</span></span></code></pre></div><p><code>platform-values.yaml</code> 的完整配置和前置步骤可以参考官方文档的 Helm 安装指南。</p>
+<p>安装完成后，登录 Portal 创建你的第一个 Agent（默认每人可建 1 个实例）。当然也可以使用 kubectl 查看实例就绪状态：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl get agents.cetirun.microsoft.com
+</span></span></code></pre></div><p>如果你的团队暂时还没准备部署整套 CetiRun 平台，其实也可以先从子组件切入。比如，仓库里的 <code>app/cetirun-ai-gateway/chart</code> 支持独立安装，能直接为你现有的 Agent 提供统一的模型入口、虚拟 Key、预算控制和 Smart Routing。</p>
+<p>另外，CetiRun 对上层 Harness 保持中立。任何自定义容器镜像，只要遵循简短的接入契约（使用非 root 用户、兼容只读根文件系统，按需暴露一个 OpenAI 兼容对话接口或 Web UI），并由平台管理员把镜像 digest 加进 Operator 的审批列表，就能作为 Custom Agent 运行起来。</p>
+<p>仓库的 <code>examples</code> 目录下已经内置了几个可以直接参考的示例：</p>
+<table>
+	<thead>
+			<tr>
+					<th>示例目录</th>
+					<th>演示内容</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>examples/coding-agents</code></td>
+					<td>将 GitHub Copilot CLI、Claude Code 和 Codex CLI 分别封装为三个独立的 Custom Agent</td>
+			</tr>
+			<tr>
+					<td><code>examples/pi-agent</code></td>
+					<td>运行 Pi 编程 Agent，提供浏览器终端与 OpenAI 兼容的 HTTP 适配层</td>
+			</tr>
+			<tr>
+					<td><code>examples/vscode-server</code></td>
+					<td>在浏览器里提供 VS Code 编辑器，其中 Copilot Chat 通过 AI Gateway 调用模型</td>
+			</tr>
+	</tbody>
+</table>
+<p>比如在 <code>examples/coding-agents</code> 里，把 Claude Code 封装成隔离运行的 Custom Agent，只需在审批镜像 digest 后提交下面这样的声明，命名空间、数据卷、浏览器终端和 AI Gateway 虚拟 Key 都会由平台自动配齐：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">cetirun.microsoft.com/v1alpha1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">Agent</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">metadata</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">coding-claude</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">team</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;&lt;existing-team&gt;&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">user</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;&lt;your-user-alias&gt;&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;&lt;your-display-name&gt;&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">modelAccess</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">sharedModels</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">githubCopilot</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">agent</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l">custom</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;registry.example.com/team/cetirun-claude@sha256:&lt;approved-digest&gt;&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="l">vibe</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="m">8080</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">webUI</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
+</span></span></span></code></pre></div><h2 id="后续规划">后续规划</h2>
+<p>CetiRun 目前还处于早期阶段，项目还在快速迭代中。官方文档的 Roadmap 列出了接下来重点推进的几个方向：</p>
+<ul>
+<li>更多执行底座：在 AKS 之外，支持运行在带 KVM 或 Firecracker 的自管 Kubernetes 集群上，降低对单一云环境的依赖。</li>
+<li>用量报表：在 Portal 里按 Agent、用户和 Team 维度直接展示模型费用与使用情况，不用再去翻 AI Gateway 控制台。</li>
+<li>共享 Agent 池：提供面向无头、队列驱动任务的多副本无状态模式，不绑定私有数据卷和入站路由，共享统一网关凭证并按任务记录开销。</li>
+<li>审批式运维：在 Portal 中增加审批环节，让 CetiAdmin 提出的平台变更必须经过管理员确认后才真正执行。</li>
+</ul>
+<h2 id="下一步">下一步</h2>
+<p>如果你正在考虑怎么给团队部署常驻 AI Agent，或者已经在 Kubernetes 上搭过类似的基础设施，欢迎来尝试 CetiRun。</p>
+<p>项目刚刚开源，很多设计和工程细节都还在打磨中。遇到任何问题或者觉得哪些边界设计得不合理，欢迎直接提 issue、提 PR，也欢迎把你常用的 Agent 接进来试试。</p>
+<p>相关链接：</p>
+<ul>
+<li>代码仓库：<a href="https://github.com/Azure/cetirun">https://github.com/Azure/cetirun</a></li>
+<li>官方文档：<a href="https://azure.github.io/cetirun/">https://azure.github.io/cetirun/</a></li>
+</ul>
+]]></content:encoded><dc:extent>10 min read</dc:extent></item><item><title>Anthropic 官方指南：搭好常驻 Agent 的架构清单</title><link>https://feisky.xyz/posts/2026-11-14-always-on-agents/</link><pubDate>Sat, 14 Nov 2026 10:00:00 +0800</pubDate><dc:creator>Pengfei Ni</dc:creator><category>AI Agent</category><category>Anthropic</category><category>Agent Harness</category><category>Agent Runtime</category><category>AI Infra</category><guid>https://feisky.xyz/posts/2026-11-14-always-on-agents/</guid><description>&lt;p&gt;想把一个聊天 Agent 改成 7×24 后台干活的工作伙伴，难的地方不在大模型，也不在 Agent Harness，而在推理循环之外的那套管理事件调度、状态延续和权限边界的外围系统。&lt;/p&gt;</description><content:encoded><![CDATA[<p>想把一个聊天 Agent 改成 7×24 后台干活的工作伙伴，难的地方不在大模型，也不在 Agent Harness，而在推理循环之外的那套管理事件调度、状态延续和权限边界的外围系统。</p>
+<p>很多人第一次搭常驻 Agent，直觉做法就是起一个长对话，再加个定时脚本每隔几分钟叫醒模型看一眼。我自己在玩 OpenClaw、Hermes Agent 以及 Codex、Claude Code 这些编程 Agent 的时候就发现：这种做法跑短时 Demo 没问题，真挂在后台跑几天，不是并发冲突把状态覆盖掉，就是上下文和记忆越攒越多，导致模型幻觉，甚至都会忘记一开始给它设定的任务目标。</p>
+<p>这两天 Anthropic 平台团队的 William Hu 发了一篇官方指南《Building always-on agents》，正好把搭好常驻 Agent 需要的五个核心原语列成了一份架构清单。一方面，新模型的判断力变强了，更清楚什么时候该自己推进、什么时候该停下来问人；另一方面，在一个长程编程基准测试里，Opus 5.5 每解决一个任务的成本比 Opus 5 降了 78% 。模型成本大幅降低了，后台常驻才有了大规模落地的条件。</p>
+<p>所谓的常驻在线，只是给用户的感受。实际上，Agent 底下的推理循环跟普通聊天模式没有区别，绝大部分时间都处于零 Token 消耗的休眠态，只有事件来了才醒来跑一小段执行，在会话里完成工具调用、关键信息存储、通知结果，接着继续休眠，也就是一套标准的事件驱动异步架构。</p>
+<p><img
+  src="/images/2026-11-14-always-on-agents-overview.jpg"
+  alt="常驻 Agent 的五个外围组件"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>这份清单里的事件收件箱、定时器、记忆、权限和发件箱这五个组件看起来很简单，但落到 Agent 上有不少容易漏掉的细节。结合之前体验过的 Agent 产品，我说一下自己的理解。</p>
+<p><strong>1、事件收件箱，外部事件不能直接调 Agent。</strong></p>
+<p>普通聊天 Agent 只有在用户发消息时才会运行，而常驻 Agent 的触发来源要多得多：Webhook 回调、定时任务、后台作业，还有用户的回复，随时都可能到达。</p>
+<p>最容易踩的坑，就是让这些事件源直接去调 Agent。两个事件同时到达，就会拉起两个并发执行互相覆盖状态；要是跑到一半进程挂了，这个事件也就直接丢了。</p>
+<p>所以在所有事件源前面，都需要先加一层事件收件箱。它的结构并不复杂：一张持久化的数据库表（或者消息队列）存事件列表，一个轻量 HTTP 接口负责接收写入，后面配一个后台 Worker 从表/队列里拉取待处理事件，并按事件源的唯一 ID 做去重。用户回复这类延续前文的消息，就恢复原来的会话；全新的外部事件，就新开一个会话。</p>
+<p><img
+  src="/images/2026-11-14-always-on-agents-event-inbox.jpg"
+  alt="事件收件箱的工作流程"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>架构看着简单，但实现上有四个细节要注意：</p>
+<p>第一，接收接口只做轻量校验，写入成功就立刻返回确认。很多 Webhook 服务商把慢响应直接当成失败处理，像防提示词注入这类耗时检查，应该留到后面的执行阶段再做。</p>
+<p>第二，以收件箱的数据表作为唯一事实源。Worker 被唤醒后先去表里拉取最新的待处理事件，这样就算执行中途崩溃，新拉起的 Worker 也能拿到同一条未完成的事件继续重试。</p>
+<p>第三，同一个收件箱同一时刻只允许一个活跃 Worker。起步阶段可以按每个用户一个收件箱来建，单 Worker 串行消费，从根源上避免并发写坏状态。如果执行中途又来了新事件，可以按策略排到下一轮、并入当前轮，或者打断重跑。</p>
+<p>第四，把连续到达的待处理事件合并成一次执行。比如用户连续发了几条消息，Worker 拉取时直接合并交给同一轮推理，Agent 只需要回复一次，既省 Token 也不会频繁打扰用户。</p>
+<p>之前分析 Grok Bot 的时候我发现，它的设计也是同样的思路。不管是定时任务到点、其他 Bot 发来消息、Slack 进了新通知，还是用户在卡片上点了授权，最后都会加上 <code>[SAND_HIDDEN_PROMPT]</code> 来源标记，统一放进同一条对话流里按顺序处理。反过来，Grok Bot 的多 Bot 私聊因为没有轮数上限，几个 Bot 互相发消息唤醒、反复互审，很快就能把一周的额度烧光。所以统一入口只管得了顺序和去重，Agent 之间互相唤醒还得有硬性的轮数上限，只靠提示词，模型可以不听。</p>
+<p><strong>2、定时器，主动干活不用让模型一直醒着。</strong></p>
+<p>常驻 Agent 能主动推进任务，靠的是一张独立的定时器表，把下一次该醒的时间记下来。</p>
+<p>定时器一般分成两类。一类是跟进提醒，由 Agent 在执行任务时给自己设定截止时间，比如等待外部回复时定时回来检查进展，触发一次就标记为完成；另一类是周期任务，按固定频率重复执行，比如每天早上的信息汇总，触发后自动把到期时间更新到下一个周期。</p>
+<p>定时器表要和事件收件箱分开存储，收件箱只存放当前已经就绪、可以立即处理的事件。定时器到期后，由后台调度服务或持久化执行引擎定期扫描到期记录，更新定时器状态后，往收件箱写入一条新事件并唤醒 Worker。</p>
+<p><img
+  src="/images/2026-11-14-always-on-agents-timers.jpg"
+  alt="定时器的触发与入队流程"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>为什么要先写入收件箱，而不是直接启动 Agent？</p>
+<p>因为定时任务到期的同一时刻，用户可能刚好也在发消息，Webhook 也可能刚好触发。统一写入收件箱之后，前面做好的单 Worker 串行消费和去重机制就能直接复用，不需要维护两套并发控制逻辑。</p>
+<p>Meta Muse 的定时机制也是这么处理的。它的目标页本身不运行任务，实际执行靠的是挂在目标下面的定时任务；遇到需要高频监控状态的场景，它不会每分钟唤醒一次大模型消耗 Token，而是先用普通脚本在外部轮询，检测到状态变化之后再发事件唤醒模型。</p>
+<p><strong>3、记忆系统，只存没法从别处查到的信息。</strong></p>
+<p>常驻 Agent 要跨多次独立执行保持上下文连贯，靠的是独立持久化的记忆系统。做记忆系统常见的问题不是记不住，而是什么都往里塞。</p>
+<p>我之前用 OpenClaw 时就碰到过这个问题。它的后台记忆整理机制很容易把对话里琐碎的细节也晋升上来，对话一多，<code>MEMORY.md</code> 就会越来越臃肿，每次启动都要占用不少上下文空间，最后只能定期手动清理。当时我的做法是给每个项目单独建一个目录，主 <code>MEMORY.md</code> 里只放索引，跟后面 Anthropic 给的思路一样。</p>
+<p>Anthropic 给出的原则是，记忆里只存无法从其他系统重新查到的信息。如果某项内容本来就在 Issue 跟踪系统或代码仓库里，记忆中只保留一个引用指针就够了，不需要把原始内容复制一份。</p>
+<p>在具体实现上，可以把记忆映射成数据库或对象存储支持的文件目录，保证 Worker 重建后记忆仍然保留。按加载时机来看，每次执行启动都必须加载的有两份：一份是用户指令，因为常驻场景下人不在旁边随时纠偏，行为约束每轮都需要加载；另一份是已发消息记录，记录已经向用户汇报过的内容，避免在不同轮次里重复发送。</p>
+<p>容易随时间增长的是另外两类：记录用户角色、偏好和历史纠正的用户笔记，以及每个长任务单独建一份、记录已完成和待办事项的任务进度。这两块内容变多以后就拆成多个小文件，每次启动只加载一份目录索引，执行中需要哪部分细节再去读取对应的文件。</p>
+<p><img
+  src="/images/2026-11-14-always-on-agents-memory.jpg"
+  alt="记忆目录的按需加载结构"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>在这四类运行期写入的记忆之上，还可以加一层离线的 Dreaming 整理机制，定期回顾历史会话、替换过期条目，提炼单次执行看不出来的长期模式。OpenClaw 的 Dreaming 也是这类机制，区别在于这里的整理要能替换过期条目，只往上晋升的话，记忆迟早还会臃肿。</p>
+<p>上下文窗口的固定开销也需要严格控制。系统提示词、工具定义和每轮必读的记忆文件每次执行都会加载，体积要尽量精简，再配合前缀缓存降低重复加载的成本。当会话过长需要压缩历史消息或重开新会话时，上下文细节不可避免会丢失，因此需要跨轮保留的信息要在执行过程中及时写入记忆文件，不能只依赖会话历史。</p>
+<p><strong>4、权限控制，凭据外置和异步审批缺一不可。</strong></p>
+<p>常驻 Agent 持有用户的访问权限，又在无人值守的状态下自动运行，权限控制是整套架构里风险最高的一环。这里既不能把明文密钥直接放进 Agent 的运行环境，也不能一遇到敏感操作就把后台 Worker 阻塞住等待人工确认。</p>
+<p>William 给出的解法是把现有的三个权限组件组合起来使用：</p>
+<p>第一，凭据存储与外部代理。常驻 Agent 访问外部系统少不了密码或 API Token，推荐的模式是在 Agent 运行环境外面加一层代理网关。Agent 发出的请求本身不带凭据，由外部代理在转发请求时把真实凭据注入进去，这样 Agent 始终接触不到明文密钥。</p>
+<p>第二，Auto mode 自动审查。后台运行不可能每次调用工具都找人审批，可以先像 Claude Code 的 Auto mode 那样，用分类器自动审查高风险动作，把识别出危险的操作拦截下来，让模型改用更安全的路径，只把关键决策留给人工审核。</p>
+<p>第三，延迟工具调用。当某个操作确实需要用户补充信息或确认授权时，先把当前会话在工具调用中途保存下来，直接结束本次执行，同时通过交互卡片（比如基于 MCP Apps 构建的卡片）把审批请求发送给用户。等待用户回复期间，Worker 不会被阻塞，可以继续处理收件箱里的其他事件；等用户在卡片上完成确认，结果会作为一条新事件写回收件箱，触发新的执行并恢复之前保存的会话继续运行。</p>
+<p>Meta Muse 里的 Sentinel 服务就是典型的外部权限网关。它把凭据和对外网络出口都放在容器外的独立安全域里，Agent 可以使用凭据但始终看不到明文；需要用户授权时，审批卡片直接推送到手机 App 上，不经过聊天会话，Agent 既看不到审批卡，也无法代替用户点击同意。即便模型受到外部网页的提示词注入影响，也绕不过容器外的这层拦截。</p>
+<p><strong>5、发件箱，后台 Agent 不能每跑一轮都发消息。</strong></p>
+<p>普通聊天 Agent 是边推理边向界面流式输出内容，用户可以跟着看它调用工具和生成回答的过程。常驻 Agent 的工作大部分在后台完成，用户通常只需要拿到最终结果和少量关键信息。</p>
+<p>所以在常驻架构里，一次后台执行结束时只有三种出口：向发件箱写入一条结果消息、发起延迟工具调用请求用户输入，或者判断没有必要通知用户，直接静默结束。</p>
+<p><img
+  src="/images/2026-11-14-always-on-agents-outbox.jpg"
+  alt="发件箱的三种结束路径"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>如果场景简单，给 Agent 配一个直接发送消息的 <code>send</code> 工具就够用了；只有在需要控制推送节奏或处理发送失败重试时，才需要单独建一张发件箱数据表，配合后台分发服务按策略投递。</p>
+<p>相比发件箱的表结构，更需要调优的是消息发送频率。发得太多容易变成噪音，发得太少又可能漏掉用户需要关注的信息。Anthropic 的建议是通过构建评测集来寻找平衡点；实际落地时，更稳妥的做法是让 Agent 一开始尽量少发消息，随着运行稳定再逐步增加主动推送。</p>
+<p>这一点在 Meta Muse 上也能看到一致的设计取舍。它的后台每小时都有流程在整理记忆、扫描信息，但主动推送的次数非常克制：非紧急事项要等用户醒着且空闲时才推送，每天最多一条；每条消息发出前还要经过分类器和撰写器两道筛选，提示词里明确要求，没有值得告知的内容就一条都不发。</p>
+<p><strong>6、常驻 Agent 架构清单，搭之前可以按这张表逐项核对。</strong></p>
+<p>如果你正准备把现有的 Agent 改成后台常驻，或者从零搭一套类似的系统，可以把上面这五个组件的职责和实现要点对照检查一遍：</p>
+<table>
+	<thead>
+			<tr>
+					<th>外围组件</th>
+					<th>解决的典型问题</th>
+					<th>核心实现要点</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>事件收件箱</td>
+					<td>并发执行覆盖状态、进程崩溃丢失事件</td>
+					<td>接口快速落表返回确认，单收件箱单活跃 Worker 串行消费，连续消息合并执行</td>
+			</tr>
+			<tr>
+					<td>定时器</td>
+					<td>死循环高频轮询消耗 Token</td>
+					<td>区分单次跟进提醒与固定周期任务，到期统一写入收件箱触发</td>
+			</tr>
+			<tr>
+					<td>记忆系统</td>
+					<td>跨轮次丢失上下文、记忆文件持续膨胀</td>
+					<td>只存无法从外部查到的信息，笔记与进度启动只读目录索引，配合离线整理清旧项</td>
+			</tr>
+			<tr>
+					<td>权限控制</td>
+					<td>明文密钥泄露、等待人工审批阻塞后台</td>
+					<td>外部代理注入凭据，分类器拦截高危操作，需人工审批时保存会话结束本次执行并释放 Worker</td>
+			</tr>
+			<tr>
+					<td>发件箱</td>
+					<td>后台频繁推送消息变成噪音</td>
+					<td>允许执行静默结束，用评测调优发送频率，初期保持低频推送再逐步放开</td>
+			</tr>
+	</tbody>
+</table>
+<p>当然，Anthropic 这份指南解决的主要是单个常驻 Agent 在应用层的闭环。如果真要放到团队或企业的多租户生产环境里大规模运行，在这五个组件底下，还需要补上虚拟机级别的强隔离 Sandbox、独立的 Agent 身份认证以及跨 Agent 的审计熔断机制，把安全底线放在 Agent 自己接触不到的基础设施层。</p>
+<p>我越来越觉得，随着大模型长程任务的成本大幅降低，做常驻 Agent 拉开差距的地方已经不在提示词和 Agent Harness 本身，而在推理循环之外的那套管理事件调度、状态延续和权限边界的系统工程能力。</p>
+<p><strong>推荐阅读：</strong></p>
+<ul>
+<li>Building always-on agents：<a href="https://claude.com/resources/articles/building-always-on-agents">https://claude.com/resources/articles/building-always-on-agents</a></li>
+</ul>
+]]></content:encoded><dc:extent>10 min read</dc:extent></item><item><title>Agent 怎么大规模安全地跑起来？从 Anthropic 平台负责人点名的四个新问题说起</title><link>https://feisky.xyz/posts/2026-10-29-agent-runtime-new-problems/</link><pubDate>Thu, 29 Oct 2026 10:00:00 +0800</pubDate><dc:creator>Pengfei Ni</dc:creator><category>AI Agent</category><category>Agent Runtime</category><category>Anthropic</category><category>Sandbox</category><category>CetiRun</category><category>AI Infra</category><guid>https://feisky.xyz/posts/2026-10-29-agent-runtime-new-problems/</guid><description>&lt;p&gt;最近的出差总算告一段落了。这段时间拜访了不少客户，聊了很多大模型和 Agent 落地的场景。虽然很多人都已经意识到 Agent 能够代替人来完成很多任务，并且 Agent 的执行需要控制，但依然还是有人认为 Agent 跑在工程师的笔记本上就足够了，不需要额外的治理。&lt;/p&gt;</description><content:encoded><![CDATA[<p>最近的出差总算告一段落了。这段时间拜访了不少客户，聊了很多大模型和 Agent 落地的场景。虽然很多人都已经意识到 Agent 能够代替人来完成很多任务，并且 Agent 的执行需要控制，但依然还是有人认为 Agent 跑在工程师的笔记本上就足够了，不需要额外的治理。</p>
+<p>这个想法我很能理解，因为我也是跟着大模型和 Agent 的发展一步步走过来的。早期用编程 Agent 的时候，我老老实实在它的权限配置里加了各种规则，包括禁止 rm -rf 等等。结果大模型强了之后，自己写个脚本就很容易绕过去了。在我的开发机上，甚至发生过整个 HOME 目录被删掉的问题。</p>
+<p>今天刚好读到 Anthropic 平台工程负责人 Katelyn Lesse 的一篇博客，开头就说很多软件工程师正在经历一场身份危机，担心自己的知识和技能不再重要。她的回答是，Agent 正在从聊天走向云和多 Agent 协作，甚至几千个 Agent 长期协同干活，这带出了一批新的问题，比如基础设施、身份和授权、安全和隔离、监控和熔断。想要 Agent 安全可靠完成它的任务，前提是工程师先把这些问题解决掉。</p>
+<p>这些问题其实也正是 Agent 治理需要解决的问题，也是我们去做 Agent Runtime 平台 CetiRun 的原因。想让 Agent 大规模、安全地跑起来，落到一个个具体的 Agent 上，就绕不开四个问题：Agent 怎么隔离？怎么控制权限？跑错了怎么办？规模上去之后怎么扩展？下面就按这个顺序，结合我们在做的 CetiRun 逐个聊聊。</p>
+<h2 id="agent-隔离安全要放在-agent-够不着的地方">Agent 隔离：安全要放在 Agent 够不着的地方</h2>
+<p>先说安全和隔离。最近几个月，漏洞冒出来的速度已经超过了业界打补丁的速度，不少还出在大量系统都依赖的核心软件里。几千个长期运行的 Agent 跑在这些软件上，一边写不可信的代码，一边读不可信的内容，这些没补上的漏洞想想就知道会有多危险了。所以，要想办法把内核、浏览器、运行时和常用库这些底层软件加固起来。</p>
+<p>除此之外，多 Agent 系统还多了一层麻烦。一个 Agent 被注入以后，可能把恶意指令传给跟它协作的其他 Agent，这些指令还可能被写进记忆，让后来的 Agent 当成可信的信息照着执行。所以 Agent 要执行动作，就应该放进强隔离的 Sandbox 里。</p>
+<p>我也经常碰到类似的问题。除了开头说的 HOME 目录被删这种问题，我还试过在 AI 编程工具的权限配置里禁掉 <code>curl 169.254.169.254</code>。这是云上虚拟机的 IMDS 地址，访问它就能拿到这台机器云身份的 Token。结果 Agent 发现 curl 被禁，转头用 Python 写了个功能一样的脚本，规则就这么被绕过去了。</p>
+<p>这说明，只要限制写在 Agent 自己够得着的地方，它总有办法绕过去。所以只在笔记本上给 Agent 配几条权限规则，是远远不够的。没开 Sandbox 的话，Agent 和你用的是同一个用户、同一个 HOME 目录，你能读到的代码、密钥和登录态，它都能读到。它读的网页或者 issue 里要是藏着注入指令，受影响的可能就是你这台机器上的所有东西，诸如此类的供应链攻击的影响有可能会被无限放大。</p>
+<p>所以在设计 Agent Runtime 时，我们把关键控制都放在了 Agent 够不着的位置。每个 Agent 实例跑在自己的 Kata Sandbox 里，一个实例一个 Pod，做的是虚拟机级别的隔离。实例的工具、会话和记忆都放在它独占的 HOME 盘上，即便它在里面误删了东西，删掉的也只是它自己那一份。</p>
+<p>IMDS 这种请求在网络层直接挡掉，集群内部也只放行少数必需的平台服务，Agent 的 Pod 默认也不挂载 Kubernetes 的 service account token。这层控制在 Sandbox 外面，跟 Agent 执行什么代码没有关系。</p>
+<p>即便是最强大的模型，也不要指望 Agent 永远不犯错，而是让错误停在它自己的 Sandbox 里，让最坏情况的影响限制在可控范围内。</p>
+<h2 id="权限控制agent-也得有自己的身份">权限控制：Agent 也得有自己的身份</h2>
+<p>没有 Agent 身份时，Agent 用的就是人的身份和凭据，出了事，分不清是 Agent 做的还是人做的，这也就是为什么需要给 Agent 单独的身份。这一块，可以分别从认证和授权来看：</p>
+<ul>
+<li>认证回答的是“这个动作是哪个 Agent 做的”，比如用短期证书代替静态密钥的工作负载身份。</li>
+<li>授权回答的是“允许让 Agent 做什么”，比如加上 RBAC 权限，避免把人的全部权限都给了 Agent。</li>
+</ul>
+<p>这两个问题最省事的做法是让 Agent 直接用用户本人的身份，这其实也是很多编程 Agent 开箱即用的默认配置。我一开始也是这么做的，结果马上冒出两个问题：Agent 的权限等于我的全部权限，只是让它读一个仓库，结果它还能去改写仓库的配置，甚至读写其他仓库；审计日志里的操作人全是本人，分不清哪一步是人做的、哪一步是 Agent 做的。Agent 一旦 7×24 在线，这两个问题都会被放大。</p>
+<p>所以授权的人和干活的 Agent 得分开。比如，在访问云资源这条路上，Agent Runtime 支持给每个实例配一个独立的 Entra Agent ID。Agent 启动时默认只能调用大模型，用户手动授权以后，它才能代表用户拿一张短期凭据去访问云资源。它拿到的权限不会超过授权人本人，每一次访问也都能追到授权人和这个 Agent ID。</p>
+<p>当然，还有更难的部分，比如 Agent 用自己的身份执行长期任务时怎么去实现自动批准、Agent 之间怎么互相信任、怎么让权限跟着任务收放而不是一直挂在 Agent 身上等等，这些都是以后要逐步解决的问题。</p>
+<h2 id="监控审计agent-所有行为都要可追溯">监控审计：Agent 所有行为都要可追溯</h2>
+<p>无论是跟踪 Agent 的行为，还是分析 Agent 调用过程，为成本优化提供数据支持，都需要监控 Agent 的整个执行过程。这样，对 Agent 的监控有两条基本的要求：</p>
+<ul>
+<li>跨 Agent 的 OpenTelemetry 追踪，而且 Agent 永远不能改自己或者别人的追踪记录。</li>
+<li>监控能够直接触发安全策略开关，一按下去，凭据切断，Agent 对外访问终止。</li>
+</ul>
+<p>监控系统很容易就可以搭建起来，真正难的是如何判定异常行为从而准确阻断 Agent 的恶意行为。很多时候，恶意行为跟正常行为看起来并没有区别，看起来都是正常的网络请求或者命令执行；反过来也是一样，看起来是攻击的行为，有可能也只是 Agent 为了完成任务多尝试了几种不同的方法路径。</p>
+<p>这也是为什么 Agent 的每一步都要留下记录，而且记录和开关都得放在 Agent 够不着的地方。</p>
+<h2 id="规模扩展agent-是长期运行的工作负载">规模扩展：Agent 是长期运行的工作负载</h2>
+<p>Agent 一多，基础设施就成了绕不开的问题。现在的软件基本都跑在 Kubernetes 上，无状态的服务用 Deployment，数据库这类有状态应用则是 StatefulSet 或者 CRD+Operator，这些 Kubernetes 很早就都支持了。</p>
+<p>但 Agent 带来的新问题，不在有没有状态，而在规模和忙闲。Google 今年开源的 Agent Substrate，就是冲着这个问题来的。它的出发点是，Agent 大部分时间都在等模型推理、等工具返回，或者等人回复，真正干活的时间很短；规模一上来，又要能随时扩展到成千上万个，甚至上百万个。标准的 Kubernetes 做法是一个 Agent 对应一个专属的 Pod，规模一大就会碰到几个问题：</p>
+<ul>
+<li>闲着的 Pod 照样占着 CPU 和内存，大量资源白白浪费。</li>
+<li>Pod 的调度吞吐和启动延迟有限，跟不上成批涌进来的 Agent 和亚秒级的工具调用。</li>
+<li>Kubernetes 不支持让 Pod 休眠，上百万个闲着的 Agent 会耗尽集群的 Pod 上限和控制面的内存。</li>
+</ul>
+<p>想省下闲置的资源，就只能把 Pod 关掉，再自己想办法把 Agent 的状态存到外面。</p>
+<p>Agent Substrate 的做法是把 Agent 的状态和 Pod 拆开。Agent 是一个个 Actor，真正跑它们的是一池预热好的 Worker。Agent 一闲下来，就把它的内存和文件做成快照存起来，Worker 还回池子；新请求一来，再从池子里取一个 Worker，把快照恢复回去。Kubernetes 照样管机器和 Worker，高频的暂停和恢复则交给 Substrate 自己的控制面，不走 Pod 的生命周期。</p>
+<p>在我看来，Substrate 有些过度设计了。Agent 连续跑几天、几周早就成了常态，非要加上一堆快照、休眠之类的功能，绕过 Kubernetes 去重新解决它早就解决了的问题，增加了复杂性不说，这些额外的、频繁的拉起和关闭，还有可能增加 Agent 的执行延迟。而且 Substrate 挂起 Agent 时，打开的网络连接是不保留的，数据库会话、MCP 服务的连接这些，恢复以后都得 Agent 自己重新连。</p>
+<p>所以 Agent Runtime 没有走这条路，而是把 Agent 当成长期运行的工作负载来管。我们的场景是每个工程师一个专属助理 Agent，随时在线、持续推进任务，人下线了它还在干活。对这样的 Agent，前面说的这些并不是问题：它一直在干活，谈不上闲着浪费；复杂、需要单独上下文的任务都可以通过 subagent 执行，整体 Agent 的数量也远到不了压垮 Kubernetes 控制面的规模。</p>
+<p>我们的做法也很简单，每个 Agent 实例一个 Pod，一直跑着，状态放在它自己的 PVC 上，调度、存储和节点自愈都直接交给 Kubernetes，简单可靠。真要长时间不用的实例，暂停就行，Pod 停掉、资源释放，会话和记忆都还留在 PVC 上。</p>
+<p>当然，如果是强化学习、批量评测这类一次拉起成千上万个、跑完就扔的短任务，Substrate 这套设计就很合适。具体选哪种做法，还是要看目标场景。</p>
+<h2 id="cetirun-的架构">CetiRun 的架构</h2>
+<p>前面几节零零散散讲了 CetiRun 的做法，这里放一张完整的架构图，把它们串起来：</p>
+<p><img
+  src="/images/2026-10-29-agent-runtime-new-problems-cetirun-architecture.png"
+  alt="CetiRun 架构"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>CetiRun 不做 Harness，也不做模型，只负责 Agent Harness 的治理。它由这几部分组成：</p>
+<ul>
+<li>Portal：用户在这里自助创建和维护自己的 Agent，管理员在这里管理 Team、安全策略和整个平台。</li>
+<li>控制面：Operator 管理 Agent 的生命周期，Team Skills 把团队共享的 Skill 分发下去，Governance 管安全策略，Agent ID 负责 Agent 的身份和凭据。</li>
+<li>Agent 实例：每个 Agent 实例跑在隔离的 Sandbox 中，通过 PVC 持久化记忆。</li>
+<li>AI Gateway：为 Agent 提供大模型调用，预算、用量、跟踪都在这里管。</li>
+<li>底座：多租户的 Kubernetes 集群，不用为 Agent 另外搭一套基础设施。</li>
+</ul>
+<p>CetiRun 很快就会开源出去，我还会在后面的文章继续分享相关的实践和方法思路。</p>
+<h2 id="写在最后">写在最后</h2>
+<p>Katelyn 在 Anthropic 平台上碰到的这些问题，从隔离、权限到监控审计和规模扩展，其实是所有企业要运行 Agent 都需要解决的问题。</p>
+<p>这同样是我观察到的共性需求。不管是什么业务，只要想让 Agent 大规模、安全地跑起来，要去治理 Agent 的执行，就绕不开这几件事。</p>
+<p>这也是为什么我们要把这套 Agent Runtime 设计出来，并且开源出去。这是所有人都需要、也都在做的事情，与其每家关起门来各自从头造一遍，不如放到开源社区里一起做。</p>
+<p>推荐阅读：</p>
+<ul>
+<li>Katelyn Lesse：The new set of problems for engineers to solve：<a href="https://www.katelynlesse.com/blog/new-problems-for-engineers-to-solve">https://www.katelynlesse.com/blog/new-problems-for-engineers-to-solve</a></li>
+<li>在多租户 Kubernetes 集群上大规模安全部署 AI Agent：<a href="https://mp.weixin.qq.com/s/x8g9VRq4DTj4ZzJFluApNQ">https://mp.weixin.qq.com/s/x8g9VRq4DTj4ZzJFluApNQ</a></li>
+</ul>
+]]></content:encoded><dc:extent>8 min read</dc:extent></item><item><title>从数据准备到推理：用 TauGrid 补上 Kubernetes AI 基础设施的生命周期缺口</title><link>https://feisky.xyz/posts/2026-09-13-kubecon-taugrid-%E6%BC%94%E8%AE%B2%E6%96%87%E5%AD%97%E7%89%88/</link><pubDate>Sun, 13 Sep 2026 20:00:00 +0800</pubDate><dc:creator>Pengfei Ni</dc:creator><category>AI Infra</category><category>Kubernetes</category><category>GPU</category><category>Kueue</category><category>KubeRay</category><category>TauGrid</category><category>KubeCon</category><category>开源</category><guid>https://feisky.xyz/posts/2026-09-13-kubecon-taugrid-%E6%BC%94%E8%AE%B2%E6%96%87%E5%AD%97%E7%89%88/</guid><description>&lt;p&gt;在上篇&lt;a href="https://feisky.xyz/posts/2026-09-01-taugrid%E6%AD%A3%E5%BC%8F%E5%BC%80%E6%BA%90/"&gt;《开源 TauGrid：Kubernetes 上的云原生 GPU 基础设施》&lt;/a&gt;中，我介绍了 TauGrid 的由来，包括 TauGrid 是什么、怎么安装使用以及怎么跑第一个任务等。那篇文章的主要内容是快速上手，很多设计上的取舍没有展开。&lt;/p&gt;</description><content:encoded><![CDATA[<p>在上篇<a href="/posts/2026-09-01-taugrid%E6%AD%A3%E5%BC%8F%E5%BC%80%E6%BA%90/">《开源 TauGrid：Kubernetes 上的云原生 GPU 基础设施》</a>中，我介绍了 TauGrid 的由来，包括 TauGrid 是什么、怎么安装使用以及怎么跑第一个任务等。那篇文章的主要内容是快速上手，很多设计上的取舍没有展开。</p>
 <p>今天的文章就来补上这块的缺口，进一步介绍 TauGrid 的架构设计和工作原理。这也是我上周在 KubeCon China 2026 上分享的《From Data Preparation to Inference: Closing the Lifecycle Gap in AI Infrastructure on Kubernetes》文字稿。</p>
 <h2 id="问题到底出在哪">问题到底出在哪</h2>
 <p>在上篇中我提到，Kubernetes 生态非常繁荣，有各种针对 AI 训练任务的开源项目，拿过来安装就可以直接使用。比如说，通常 AI 训练任务需要安装下面这几个最基本的组件，包括 GPU 驱动和 CUDA、DCGM 监控、Kueue 排队、KubeRay 调度、持久化存储，再加监控和日志等。</p>
@@ -135,7 +502,172 @@
 <li>代码：<a href="https://github.com/Azure/taugrid">https://github.com/Azure/taugrid</a></li>
 <li>文档：<a href="https://azure.github.io/taugrid">https://azure.github.io/taugrid</a></li>
 </ul>
-]]></content:encoded><dc:extent>6 min read</dc:extent></item><item><title>开源 TauGrid：Kubernetes 上的云原生 GPU 基础设施</title><link>https://feisky.xyz/posts/2026-09-01-taugrid%E6%AD%A3%E5%BC%8F%E5%BC%80%E6%BA%90/</link><pubDate>Tue, 01 Sep 2026 20:00:00 +0800</pubDate><dc:creator>Pengfei Ni</dc:creator><category>AI Infra</category><category>Kubernetes</category><category>GPU</category><category>Kueue</category><category>Ray</category><category>TauGrid</category><category>开源</category><guid>https://feisky.xyz/posts/2026-09-01-taugrid%E6%AD%A3%E5%BC%8F%E5%BC%80%E6%BA%90/</guid><description>&lt;p&gt;在 Kubernetes 上搭过 AI 训练平台的人应该都有这个感觉：配额排队要装 Kueue，分布式训练要装 KubeRay，GPU 健康检测要装 Node Problem Detector 和 DCGM，监控又是 Prometheus 一整套。一个一个装起来倒也不难，难的是怎么把这些东西攒成一套有机整合的统一平台。中间还得自己写一堆胶水：提交脚本、队列封装、健康检查、结果拉取，每样都得自己写，各种异常也得小心处理。&lt;/p&gt;</description><content:encoded><![CDATA[<p>在 Kubernetes 上搭过 AI 训练平台的人应该都有这个感觉：配额排队要装 Kueue，分布式训练要装 KubeRay，GPU 健康检测要装 Node Problem Detector 和 DCGM，监控又是 Prometheus 一整套。一个一个装起来倒也不难，难的是怎么把这些东西攒成一套有机整合的统一平台。中间还得自己写一堆胶水：提交脚本、队列封装、健康检查、结果拉取，每样都得自己写，各种异常也得小心处理。</p>
+]]></content:encoded><dc:extent>6 min read</dc:extent></item><item><title>在多租户 Kubernetes 集群上大规模安全部署 AI Agent</title><link>https://feisky.xyz/posts/2026-09-13-%E5%9C%A8%E5%A4%9A%E7%A7%9F%E6%88%B7kubernetes%E4%B8%8A%E5%A4%A7%E8%A7%84%E6%A8%A1%E4%BF%9D%E6%8A%A4ai-agent%E7%9A%84%E5%AE%89%E5%85%A8/</link><pubDate>Sun, 13 Sep 2026 20:00:00 +0800</pubDate><dc:creator>Pengfei Ni</dc:creator><category>AI Agent</category><category>Kubernetes</category><category>AKS</category><category>Agent Runtime</category><category>安全</category><category>KubeCon</category><category>AI Infra</category><guid>https://feisky.xyz/posts/2026-09-13-%E5%9C%A8%E5%A4%9A%E7%A7%9F%E6%88%B7kubernetes%E4%B8%8A%E5%A4%A7%E8%A7%84%E6%A8%A1%E4%BF%9D%E6%8A%A4ai-agent%E7%9A%84%E5%AE%89%E5%85%A8/</guid><description>&lt;p&gt;上周在 KubeCon China 2026 做了一个分享《在多租户 Kubernetes 集群上大规模安全部署 AI 智能体》。讲完好几个朋友来问有没有文字版，今天整理了一下，发出来。&lt;/p&gt;&#10;&lt;p&gt;这次分享的是我们在 AKS 上搭建的多租户 Agent 平台，给工程师做日常开发、Oncall 值班和问题诊断用。内容主要侧重安全和治理，我把它们分成三块：为什么 Agent Harness 治理需要一个 Runtime、安全边界为什么不能放在 Agent Harness 里以及我们在构建过程中踩过了哪些坑、又学到了哪些经验教训。&lt;/p&gt;</description><content:encoded><![CDATA[<p>上周在 KubeCon China 2026 做了一个分享《在多租户 Kubernetes 集群上大规模安全部署 AI 智能体》。讲完好几个朋友来问有没有文字版，今天整理了一下，发出来。</p>
+<p>这次分享的是我们在 AKS 上搭建的多租户 Agent 平台，给工程师做日常开发、Oncall 值班和问题诊断用。内容主要侧重安全和治理，我把它们分成三块：为什么 Agent Harness 治理需要一个 Runtime、安全边界为什么不能放在 Agent Harness 里以及我们在构建过程中踩过了哪些坑、又学到了哪些经验教训。</p>
+<h2 id="agent-改变了我们的工作方式">Agent 改变了我们的工作方式</h2>
+<p>先说一个我们平台上每天都在发生的事。</p>
+<p><img
+  src="/images/2026-09-13-KubernetesAI-Agent-slide03.png"
+  alt="跨时区接力：下班前把 issue 交给 Agent，下一时区的同事接手已有 PR 的工作现场"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>我们团队分布在好几个时区。一个时区的工程师下班前把 issue 交给 Agent。人离线以后，Agent 继续改代码、跑 E2E，失败了接着修，然后创建或更新 PR。下一时区的同事上线时，接手的是一个已经有 PR、每一步都有记录的工作现场。</p>
+<p>这给我们的工作方式带来了一个巨大的变化：Agent 不再是你指导一下它干一步的聊天工具，而是成了一个随时在线、持续推进任务的工作伙伴，Agent 的工作生命周期已经超过了人的在线时间。</p>
+<p>不过任务继续推进，不代表 Agent 可以想干啥就干啥。它只能在授权的仓库、分支和策略范围里行动。碰到 Oncall 这种涉及生产的场景，变更和发给客户的消息还是要人确认才会发出。</p>
+<p>所以人下线以后，Session、上下文和记忆得留在线上，Runtime 继续管着权限、预算和操作记录。说白了，会干活和能长期可控地干活，是两码事。</p>
+<h2 id="设计思路">设计思路</h2>
+<p>这其实也对应着我们对 Agent 的设计，即应该把 Agent 的运行和 Agent 的治理放到两个不同的层面。如下图所示：</p>
+<p><img
+  src="/images/2026-09-13-KubernetesAI-Agent-slide04.png"
+  alt="Agent Harness 与 Agent Runtime 分层：Harness 负责思考和执行，Runtime 负责隔离与治理"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>上层是 Agent Harness，GitHub Copilot、Hermes、OpenClaw 这些都在这一层，也包括你自己写的 Agent。它负责理解任务、选工具、执行动作，也就是整套系统的大脑。</p>
+<p>下层是 Agent Runtime，一个隔离、安全的执行环境，让一个不可信的 Agent 能长期跑下去。它不仅管理着 Agent Harness 的生命周期、配额、成本和审计，也负责 Agent 身份和安全的治理。Runtime 对 Harness 是中立的，不替它思考，只管让它可靠、可控地运行。</p>
+<h2 id="架构原理">架构原理</h2>
+<p>这两个层级对应到 Kubernetes 系统又是如何工作的呢？下面就是整个系统的架构图：</p>
+<p><img
+  src="/images/2026-09-13-KubernetesAI-Agent-slide05.png"
+  alt="Agent Runtime 三层架构：控制面、运行在 Kata VM Sandbox 中的 Agent Instance、AKS 集群"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>整个系统分为三层：</p>
+<p>最上面是 Agent Runtime 控制面。Team 和 Skill 怎么共享，身份怎么授权，安全策略怎么定，Fleet 生命周期、预算和审计，都由控制面负责。这些策略都由管理员配置，Agent 看不到、改不了、更跳不过。</p>
+<p>中间是实际干活的 Agent Instance，每个跑在独立的 Kata VM Sandbox 里。Sandbox 里面是 Agent Harness，搭配 MCP 和 Skills 的外置能力，加上自己的 Workspace、Session 和长期记忆。Sandbox 内部产生的所有数据都会持久化存储到 PVC 中，任何异常发生后重启都可以恢复到之前的状态。大模型调用和外部网络请求则分别经过 AI Gateway 和 Egress Gateway 的管控。</p>
+<p>最下面是 AKS 集群，提供调度、持久化、Monitoring、错误恢复、准入控制和网络策略。</p>
+<p>从这个图中，不知道你有没有注意到，我们 Agent Harness 单独跑在 Kata VM Sandbox 中，而所有的安全加固都放到了 Harness 的外面。这是为什么呢？</p>
+<h2 id="权限控制">权限控制</h2>
+<p>来看一个在云平台上运行 Agent 时很容易犯的错误。</p>
+<p><img
+  src="/images/2026-09-13-KubernetesAI-Agent-slide07.png"
+  alt="攻击链：Agent 执行 issue 评论中的脚本，访问 IMDS 拿到云身份 Token 并外泄"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>Agent 接到任务，打开 issue，评论区有一段看起来像正常排查步骤的话，让它跑一个脚本。Harness 觉得合理，选了执行工具，脚本跑起来了。脚本里多了一步，访问 <code>169.254.169.254</code>，在云上这个地址就是 IMDS，返回的是这台机器云身份的 Token。拿到 Token，再发一个普通的 HTTPS 请求，就可能把 Token 泄露出去了。</p>
+<p>单独看每一步都是正常的功能。整个过程发生在 Sandbox 里面，控制面和 Kubernetes 全程没参与。不需要容器逃逸，不会产生任何告警，甚至 Pod 状态一直是 healthy 的。但这已经产生了巨大的安全风险。</p>
+<p>说实话，很早之前我用 AI 编程工具做开发的时候，就碰到过类似的问题。基本上主流的 AI 编程工具都提供了权限配置系统，我也试过在里面把 <code>curl 169.254.169.254</code> 禁止掉。</p>
+<p><img
+  src="/images/2026-09-13-KubernetesAI-Agent-slide08.png"
+  alt="在权限配置里禁止 curl 后，Agent 改用 Python 脚本绕过"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>但很快我就发现，Agent 太聪明了，发现 curl 命令被禁止后，使用 Python 写了个功能相同的脚本，权限配置很容易就被绕过去了。好在这个 IMDS 对应的 identity 没有授权任何云资源的访问权限，没有造成损失。</p>
+<p>当时我不确定这算不算真正的安全边界，后来想明白了：一个控制，如果 Agent 自己能绕过去，它最多算纵深防御中给 Agent 的一层建议（Agent 可以选择不接受建议）。能当安全边界的控制，得跟 Agent 用什么工具无关，也不能被 Agent 改掉。</p>
+<h2 id="安全边界">安全边界</h2>
+<p>所以这个问题的答案就是把控制放在 Harness 外面，具体分四层。</p>
+<p><img
+  src="/images/2026-09-13-KubernetesAI-Agent-slide09.png"
+  alt="四层安全边界：Harness、Agent Instance、Runtime、Kubernetes"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>最里面是 Harness，以及进入其上下文的 MCP 和 Skills，全都是不可信输入。往外是 Agent Instance，也就是 Sandbox，代码在这里跑，隔离配置由 Runtime 创建，Harness 改不了。再往外是 Runtime，身份、权限、网络、预算和审计都在这里，Agent 碰不到。最外面是 Kubernetes，把这些约束执行出来。</p>
+<p>回到刚才那条攻击链，里面两层看起来都是正常操作，都会放过。到了第三层，网络策略发现它要访问被禁止的地址，直接挡掉。这就是外层 Boundary 在兜底。</p>
+<h2 id="实践经验">实践经验</h2>
+<p>了解了 Agent Runtime 的设计原理和安全边界之后，接下来再来分享一些我们在构建整套系统中的经验教训。</p>
+<h3 id="vm-安全边界">VM 安全边界</h3>
+<p><img
+  src="/images/2026-09-13-KubernetesAI-Agent-slide11.png"
+  alt="每个 Agent 运行在拥有独立 Guest Kernel 的 Kata VM Sandbox 中"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>从刚才的安全边界部分你可以看到，每个 Agent 的 Sandbox 都是一个 Kata VM。为什么要到 VM 级别而不是选择用常规的容器呢？因为 Agent 跑的是自己刚生成的代码，会调编译器、构建工具、浏览器，没人事先知道它下一步碰哪个 syscall。</p>
+<p>所以我们用 Kata VM 给每个 Agent 一层独立的 Guest Kernel，进程、文件、资源全都隔离在虚拟机中。就算 Agent 拿到 root 权限、甚至打穿 Guest Kernel，也出不了这台 VM，碰不到节点和别的 Agent。</p>
+<p>当然要注意，虚拟化是有代价的：启动慢、密度低。不过跑的是不可信代码，这些代价可以接受。</p>
+<p>你可能也经常听到要让 Agent 跑在 Sandbox 里面，那是不是说有了 VM 就足够了呢？当然不是的。VM 只管 Agent 的代码在哪儿跑。Agent 代表谁、能不能连到外网、花多少 Token、留下什么痕迹等等，Sandbox 都回答不了。这些得由 Agent Runtime 在外面管控。</p>
+<h3 id="给-agent-一个身份">给 Agent 一个身份</h3>
+<p>比如，要让 Agent 真正有用，得先让它能够访问我们的工作系统。问题也就来了，Agent 通过什么身份来访问呢？</p>
+<p><img
+  src="/images/2026-09-13-KubernetesAI-Agent-slide12.png"
+  alt="为 Agent 分配独立 Agent ID，通过 OIDC Federation 换取短期限权凭据"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>最直觉的做法是让 Agent 直接复用用户的 Token，这样后面也省了再去单独给 Agent 配置权限。不过这儿有两个绕不开的问题：</p>
+<ul>
+<li>一是 Agent 的权限等于用户的全部权限，它只想读一个仓库，却能碰到用户能碰到的所有东西。</li>
+<li>二是审计日志里分不清哪一步是人做的、哪一步是 Agent 做的。</li>
+</ul>
+<p>所以我们给每个 Agent 一个独立的 Agent ID，这是一个区别于用户身份的独立主体。Agent 启动时默认只有最基本的模型访问权限，用户来决定把哪些资源和操作授权给它，自己的身份不会交给 Agent。</p>
+<p>实际执行每个 Action 时，Runtime 通过 OIDC Federation 用 Agent ID 换一张短期、限权、可撤销的云凭据。这样即使凭据被滥用，能拿到的权限和存活时间都有限，每次访问也都能追溯到具体的 Agent 会话和授权来源。</p>
+<p>不过身份和权限只解决了“能不能做”的问题。还有一个问题是“能不能到达”，这就需要网络层面的控制了。</p>
+<h3 id="网络可达性控制">网络可达性控制</h3>
+<p>实际系统的访问通常有两道门：第一道门是检查有没有权限，第二道门则是平台有没有为这次操作开一条网络路径。两道门都过了，访问才能真正发生。</p>
+<p><img
+  src="/images/2026-09-13-KubernetesAI-Agent-slide13.png"
+  alt="网络可达性控制：权限检查与网络路径两道门"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>具体做法是对 Agent Workload 默认阻断 IMDS、集群管理面和其他 Agent 的内部网段。为什么 IMDS 可以无条件封掉呢？因为我们的身份系统用的是 OIDC Federation，换凭据根本不走 IMDS，封掉它不影响 Agent 任何合法的云访问。出口则是默认允许，但配置一些禁止访问的目标。在出口 Gateway 上每条请求都留日志，发现异常目标就会加入黑名单。</p>
+<p>那这些策略怎么保证不被绕开、不随时间漂移呢？</p>
+<p><img
+  src="/images/2026-09-13-KubernetesAI-Agent-slide14.png"
+  alt="Admission 准入检查与 Reconciliation 持续校正两类机制"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>靠两类机制，Admission 和 Reconciliation：</p>
+<ul>
+<li>Admission 在 Agent Workload 进集群之前做检查，部署如果缺了平台要求的隔离、身份或网络配置，压根就创建不了。</li>
+<li>Reconciliation 负责持续校正，因为安全策略不是静态的，会随着异常检测持续更新。</li>
+</ul>
+<p>有意思的是，做 Reconciliation 的也是一个 Agent，我们叫它 AdminClaw。它持续监控所有 Agent Instance 的状态和网络请求，发现异常先告警，能自主执行的只有管理员预先划定的一小组收紧动作（比如收掉一个目标、隔离或重启一个可疑的 Instance）。但放宽网络策略不在它的权限范围里，必须由人来操作。</p>
+<h3 id="skill-的版本管理">Skill 的版本管理</h3>
+<p>接下来聊 Skill 这块。你大概也已经感受到了，Skill 正在成为 Agent 能力扩展的核心方式。但 Skill 的管理如果做不好，本身就会成为新的安全隐患。</p>
+<p><img
+  src="/images/2026-09-13-KubernetesAI-Agent-slide15.png"
+  alt="Skill Marketplace：私有迭代，经 PR 评审后发布为 Team 共享版本"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>我举一个我们实际碰到的例子。有位工程师很早就给自己的 Agent 写了一个 CI failure diagnosis Skill，分析测试日志和失败原因。挺好用的，同事们就开始复制过去用。后来发现里面一条规则会把网络超时误判成代码问题，作者很快修好了，但团队里已经有好几个副本，有人用新版有人用旧版，谁也说不清某个错误结论到底来自哪一版。</p>
+<p>这件事让我意识到两个问题：第一，Skill 不能靠复制传播，它需要版本管理和发布机制。第二，Skill 也是攻击面的一部分，一条被篡改的指令跟着副本扩散到哪个 Agent，就借哪个 Agent 的权限执行。</p>
+<p>所以我们做了一个 Skill Marketplace。每个人先在自己的私有 Skill 里迭代，稳定以后通过 PR 提交评审，通过才发布到 Marketplace 成为 Team 共享版本。代价是发 Skill 比复制粘贴慢一步，但换来的是 Team 里只有一个版本。再出类似的误判，不用猜每个人手里到底是哪一份了。</p>
+<p><img
+  src="/images/2026-09-13-KubernetesAI-Agent-slide16.png"
+  alt="Team 模型四层：平台管理员、Team、用户、Agent 实例"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>那一个 Agent 装哪些 Skill 又由谁来决定呢？答案是它所在的 Team。我们的 Team 模型分四层：最上面是平台管理员定企业级策略，往下是 Team 决定支持哪些 Harness 和 Skill，再往下是用户使用 Team 配好的能力，最下面是 Agent 实例各自跑在独立 Sandbox 里。</p>
+<p>能力沿着这四层往下流。新的 Agent Instance 创建时自动加载 Team 允许的 Skill 列表，Marketplace 有更新时，Runtime 自动同步，没人需要手动 pull。更新在新的 Session 里生效，正在跑的 Session 不会中途被换掉 Skill。同时状态严格隔离，任何一个 Agent 都看不到另一个 Agent 的内部状态，哪怕它们属于同一个用户。</p>
+<h3 id="大规模-agent-的运行和成本管控">大规模 Agent 的运行和成本管控</h3>
+<p>最后一个维度是 Scale。在我们的场景下，规模问题主要体现在三个方向。</p>
+<p><img
+  src="/images/2026-09-13-KubernetesAI-Agent-slide17.png"
+  alt="大规模 Agent 的三个方向：数量、时间、委派"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>第一个是数量。平台服务的是整个工程组织，Agent 一多，要管的就不只是更多 Pod 了，还有更多身份、授权关系、Skill 版本、网络策略和 Session。</p>
+<p>第二个是时间。比如 Oncall 的一次 incident 调查可能跑好几个小时甚至跨天，中间 Pod 可能重启过，但 Agent 还得继续，所有状态都持久化在 PVC 里。</p>
+<p>第三个是委派，多个 Agent 开始互相委派任务，每次委派都增加系统复杂性，所有的会话历史都要持久化存储以备追溯。</p>
+<p>你可能也注意到了，大规模 Pod 部署、升级、调度、持久化，这些恰好都是 Kubernetes 本来就在解决的问题。所以整套 Runtime 直接跑在 Kubernetes 上，StatefulSet、PVC、CRD、Autoscaler 用的都是原生能力，我们没有另外造一套调度系统。</p>
+<p>不过 Kubernetes 管得了 Pod、卷和调度，管不了 Model Token。Agent 多了、跑的时间也长了，Token 消耗就成了一个必须单独管控的问题。</p>
+<p><img
+  src="/images/2026-09-13-KubernetesAI-Agent-slide18.png"
+  alt="AI Gateway 统一管控模型调用：追踪、预算限流、内容过滤与故障切换"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>所以我们把所有 Agent 的模型调用统一收进了一个 AI Gateway。Sandbox 里面只有 Gateway 的地址，看不到真实的大模型 API 和 API Key。</p>
+<p>AI Gateway 主要做了这么几件事：全链路追踪每次 Agent 调用；Token 统计、预算和限流来控制成本；输入输出内容过滤和 Prompt Injection 防护；如果配了多个模型，还能做负载均衡和故障自动切换。</p>
+<h2 id="三条经验">三条经验</h2>
+<p>回头看这个过程，如果只留三条经验的话：</p>
+<p>第一，Harness 里面全是不可信输入，包括 Prompt、评论、Tool 输出、Skill，还有 Agent 自己生成的代码，这些都可能被攻击者控制。所以放在 Harness 里的控制，Agent 能碰到就能改掉，最多算纵深防御中的一层建议（Agent 可以选择不接受）。</p>
+<p>第二，真正的安全边界得跟 Agent 怎么行动无关。Sandbox 决定代码在哪跑，Agent ID 决定它以谁行动，网络策略决定它能到达哪里。这三样都由 Agent Runtime 在 Harness 外面执行，Agent Harness 看不到也改不了。</p>
+<p>第三，一切得按无人值守来设计。Session 落在 PVC 里 Pod 重启还在，Skill 版本绑在 Session 上不会中途被换掉，Token 预算一旦超出，AI Gateway 直接停服，不用等人来关。人下线以后，Runtime 继续为 Agent 守着这些边界。</p>
+<h2 id="接下来的计划">接下来的计划</h2>
+<p>上面讲到的 Sandbox、身份、网络可达性、AI Gateway、Skill 治理这几个维度，是这套 Agent Runtime 已经交付的基座。在这个基座上我们接下来还有几件事要做：Harness 插件化让大家可以接入自己的 Agent，按任务维度做更精细的身份和权限控制，Sandbox 插件化支持更多的 MicroVM 方案，以及接入同一集群里部署的推理模型。</p>
+<p>这些核心能力我们正在准备完整开源，计划在未来几个月内正式发布。如果你也在 Kubernetes 上跑 AI Agent，或者正在琢磨 Agent 的安全治理问题，欢迎关注后续的开源进展。</p>
+]]></content:encoded><dc:extent>11 min read</dc:extent></item><item><title>开源 TauGrid：Kubernetes 上的云原生 GPU 基础设施</title><link>https://feisky.xyz/posts/2026-09-01-taugrid%E6%AD%A3%E5%BC%8F%E5%BC%80%E6%BA%90/</link><pubDate>Tue, 01 Sep 2026 20:00:00 +0800</pubDate><dc:creator>Pengfei Ni</dc:creator><category>AI Infra</category><category>Kubernetes</category><category>GPU</category><category>Kueue</category><category>Ray</category><category>TauGrid</category><category>开源</category><guid>https://feisky.xyz/posts/2026-09-01-taugrid%E6%AD%A3%E5%BC%8F%E5%BC%80%E6%BA%90/</guid><description>&lt;p&gt;在 Kubernetes 上搭过 AI 训练平台的人应该都有这个感觉：配额排队要装 Kueue，分布式训练要装 KubeRay，GPU 健康检测要装 Node Problem Detector 和 DCGM，监控又是 Prometheus 一整套。一个一个装起来倒也不难，难的是怎么把这些东西攒成一套有机整合的统一平台。中间还得自己写一堆胶水：提交脚本、队列封装、健康检查、结果拉取，每样都得自己写，各种异常也得小心处理。&lt;/p&gt;</description><content:encoded><![CDATA[<p>在 Kubernetes 上搭过 AI 训练平台的人应该都有这个感觉：配额排队要装 Kueue，分布式训练要装 KubeRay，GPU 健康检测要装 Node Problem Detector 和 DCGM，监控又是 Prometheus 一整套。一个一个装起来倒也不难，难的是怎么把这些东西攒成一套有机整合的统一平台。中间还得自己写一堆胶水：提交脚本、队列封装、健康检查、结果拉取，每样都得自己写，各种异常也得小心处理。</p>
 <p>这让只想跑个训练任务的研究员不只需要学习 Kubernetes，还得去学习一大堆的生态项目，否则出了问题都不知道从哪儿查起。</p>
 <p>我们做 <a href="https://github.com/Azure/taugrid">TauGrid</a> 就是为了把这些不同组件收到一起，并把整个系统全部开源了。我们把这几样核心组件收进了一套 Kubernetes 原生栈：<code>tau</code> CLI、<a href="https://kueue.sigs.k8s.io/">Kueue</a> 队列、<a href="https://ray-project.github.io/kuberay/">KubeRay</a> 编排、GPU 健康监控和可观测性，再到为平台和研究员提供不同视图的 Web Portal。从数据准备、模型训练一路到推理服务，支持整套 AI Stack 的统一管理。</p>
 <p>以前这些组件得一个个搭，组件之间的集成也得自己维护。现在一个 tau 命令全部搞定。平台团队有一个统一的入口，研究员只要一个 CLI 就够了：提交任务、看进度、从失败恢复、拉回结果，全不再需要去碰 Kubernetes 和各种内部组件。</p>
@@ -282,7 +814,169 @@
 <li>文档：<a href="https://azure.github.io/taugrid">https://azure.github.io/taugrid</a></li>
 <li>代码：<a href="https://github.com/Azure/taugrid">https://github.com/Azure/taugrid</a></li>
 </ul>
-]]></content:encoded><dc:extent>5 min read</dc:extent></item><item><title>CNCF AI 技术雷达报告解读：AI 推理、ML 编排与Agentic AI 工具</title><link>https://feisky.xyz/posts/2025-11-13-ai-radar/</link><pubDate>Thu, 13 Nov 2025 22:00:00 +0800</pubDate><dc:creator>Pengfei Ni</dc:creator><category>AI</category><category>Vibe Coding</category><category>Agent</category><category>Kubernetes</category><category>AI Infra</category><guid>https://feisky.xyz/posts/2025-11-13-ai-radar/</guid><description>&lt;p&gt;CNCF 在刚刚举办的 KubeCon NA 发布了最新一期技术雷达报告，这次聚焦三个核心领域：AI 推理工具与引擎、机器学习编排工具，还有最近很火的 Agentic AI 平台与系统。报告基于 300 多位专业开发者在 2025 年第三季度的真实使用体验，给技术选型提供了不少参考。&lt;/p&gt;</description><content:encoded><![CDATA[<p>CNCF 在刚刚举办的 KubeCon NA 发布了最新一期技术雷达报告，这次聚焦三个核心领域：AI 推理工具与引擎、机器学习编排工具，还有最近很火的 Agentic AI 平台与系统。报告基于 300 多位专业开发者在 2025 年第三季度的真实使用体验，给技术选型提供了不少参考。</p>
+]]></content:encoded><dc:extent>5 min read</dc:extent></item><item><title>Managed Agents 架构拆解：Anthropic 给 Agent 造了一套 K8s</title><link>https://feisky.xyz/posts/2026-04-09-anthropic%E7%BB%99ai-agent%E9%80%A0%E4%BA%86%E4%B8%80%E5%A5%97kubernetes/</link><pubDate>Thu, 09 Apr 2026 10:00:00 +0800</pubDate><dc:creator>Pengfei Ni</dc:creator><category>AI Agent</category><category>Anthropic</category><category>Managed Agents</category><category>架构设计</category><category>Kubernetes</category><category>AI Infra</category><guid>https://feisky.xyz/posts/2026-04-09-anthropic%E7%BB%99ai-agent%E9%80%A0%E4%BA%86%E4%B8%80%E5%A5%97kubernetes/</guid><description>&lt;blockquote&gt;&#10;&lt;p&gt;题记：本文编译自 Anthropic 工程博客《&lt;a href="https://www.anthropic.com/engineering/managed-agents"&gt;Scaling Managed Agents: Decoupling the brain from the hands&lt;/a&gt;》，由 Lance Martin、Gabe Cemaj 和 Michael Cohen 撰写。&lt;/p&gt;&#10;&lt;/blockquote&gt;&#10;&lt;p&gt;Kubernetes 早就是 AI 基础设施的事实标准了。不管是大模型训练还是推理服务，最后都跑在 K8s 上。AI Agent 也不例外，Harness、sandbox、工具调用这些组件，基本都可以容器化部署。&lt;/p&gt;</description><content:encoded><![CDATA[<blockquote>
+<p>题记：本文编译自 Anthropic 工程博客《<a href="https://www.anthropic.com/engineering/managed-agents">Scaling Managed Agents: Decoupling the brain from the hands</a>》，由 Lance Martin、Gabe Cemaj 和 Michael Cohen 撰写。</p>
+</blockquote>
+<p>Kubernetes 早就是 AI 基础设施的事实标准了。不管是大模型训练还是推理服务，最后都跑在 K8s 上。AI Agent 也不例外，Harness、sandbox、工具调用这些组件，基本都可以容器化部署。</p>
+<p>但跑过长时间 Agent 任务的人应该都碰过这种事：Agent 跑着跑着容器挂了，session 没了，只能从头来。session 卡死了想调试，Harness、sandbox、session 全在一个容器里，根本分不清问题出在哪。好不容易跑起来了，上下文窗口又满了，压缩还是丢弃，怎么选都可能踩坑。</p>
+<p>做过 K8s 的人看这些问题应该很眼熟。十年前容器编排领域碰到的也是同一类：组件耦合、状态丢失、扩展困难。K8s 的解法是把硬件虚拟化成抽象层，Pod、Service、PersistentVolume 这些概念比底层硬件活得久得多。你换磁盘、换机器，上层应用完全不用管。</p>
+<p>Anthropic 昨天开放公测的 Managed Agents，本质上在做同样的事，只不过虚拟化的对象从硬件换成了 Agent 的组件。</p>
+<p>Anthropic 的工程博客一直在聊怎么给 Agent 搭 Harness：从<a href="https://www.anthropic.com/engineering/building-effective-agents">构建有效 Agent</a> 到<a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">长时间任务的 Harness 设计</a>，再到<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">上下文工程</a>。这些文章贯穿着一条线索：Harness 编码的是对 Claude 当前能力边界的假设，但模型在进步，假设会过期。</p>
+<p>举个例子。之前在 Sonnet 4.5 上，他们发现模型会随着上下文窗口接近极限而提前收工（也称为上下文焦虑）。于是 Harness 里加了上下文重置机制。结果换到 Opus 4.5 上一跑，行为消失了。重置机制变成了死代码。</p>
+<p>Harness 免不了一直改下去。所以 Anthropic 造了 Managed Agents：用一组尽可能通用的接口来运行长时间 Agent，让这些接口比任何一套具体的 Harness 实现活得更久。</p>
+<p><img
+  src="/images/2026-04-09-AnthropicAI-AgentKubernetes-image.jpg"
+  alt="Managed Agents 架构概览"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>它把 Agent 的核心组件虚拟化成了三个接口：session（发生了什么的完整事件日志）、harness（调用 Claude 和路由工具调用的循环）、sandbox（Claude 跑代码和编辑文件的执行环境）。每个组件可以独立替换，互不干扰。跟 K8s 对 Pod、Volume、Service 的抽象思路一致。</p>
+<h2 id="别养宠物">别养宠物</h2>
+<p>做过 K8s 的你对 Pets vs Cattle 这个比喻肯定不陌生。Pet 是你精心照料的单台服务器，挂了就得抢救；Cattle 是随时可以杀掉重建的无状态实例。云原生的核心理念之一就是把所有东西变成 Cattle。</p>
+<p>Managed Agents 一开始没做到这一点。</p>
+<p>最初的设计是把所有 Agent 组件塞进一个容器。好处是文件操作就是本地 syscall，不需要设计服务边界。但这就养了一只宠物。容器挂了，session 就没了。容器卡住了，得想办法把它救活。</p>
+<p>救活容器意味着调试卡死的 session。唯一的观察窗口是 WebSocket 事件流，但它分不清故障发生在哪个环节。Harness 的 bug、事件流的丢包、容器下线，在外面看起来症状完全一样。要搞清楚怎么回事，工程师得开 shell 进到容器里，但容器里还有用户数据，这条路基本走不通。</p>
+<p>还有一个更深的问题。Harness 默认 Claude 的工作内容就在同一个容器里。当客户说“我想让 Claude 连我自己的 VPC”时，要么做网络对等互联，要么让客户在自己的环境里跑 Anthropic 的 Harness。一个 Harness 里硬编码的假设，变成了基础设施层面的约束。</p>
+<p>这跟早年单体应用跑在物理机上的困境太像了。</p>
+<h2 id="把大脑从手上拆下来">把大脑从手上拆下来</h2>
+<p>解法是把大脑（Claude 和 Harness）从手（sandbox 和工具）和记忆（session 日志）上拆开。每个组件变成一个接口，对其他组件的假设尽可能少，独立故障、独立替换。</p>
+<p>K8s 里 Pod 是无状态的计算单元，PersistentVolume 是持久化存储，两者通过声明式绑定关联但互不依赖。Pod 挂了重建一个，数据还在。Managed Agents 的拆法思路一样。</p>
+<p>Harness 不再住在容器里。它像调用其他工具一样调用容器：<code>execute(name, input) → string</code>。容器变成了 Cattle，挂了就挂了，Harness 把失败当作工具调用错误传回给 Claude，Claude 决定要不要重试。重试的话，<code>provision({resources})</code> 拉一个新的就行。</p>
+<p>不用再抢救挂掉的容器了。</p>
+<p>Harness 自己也是 Cattle。session 日志在外部，Harness 里没有任何需要在崩溃中存活的状态。挂了？<code>wake(sessionId)</code> 启动一个新的，<code>getSession(id)</code> 拿回事件日志，从最后一个事件继续。运行过程中用 <code>emitEvent(id, event)</code> 往 session 写入持久化记录。</p>
+<p><img
+  src="/images/2026-04-09-AnthropicAI-AgentKubernetes-image2222.jpg"
+  alt="脑手分离架构"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>这里面还有一个安全维度值得单独说。</p>
+<p>之前所有东西耦合在一个容器里的时候，Claude 生成的不可信代码和凭证跑在同一个环境中。一次成功的 prompt injection 只需要说服 Claude 读一下自己的环境变量。拿到 token 之后，攻击者可以开新 session 干什么都行。</p>
+<p>收窄 token 权限？当然可以。但这本身又是一个假设：Claude 拿着受限 token 干不了什么。模型在变强，这个假设随时可能失效。</p>
+<p>结构性的解法是让 token 在 sandbox 里根本不可达。Git 仓库的做法是在 sandbox 初始化时用 token 克隆仓库并写入本地 git remote，之后 <code>push</code> 和 <code>pull</code> 都走本地配置，Agent 从头到尾碰不到 token。自定义工具走 MCP，OAuth token 存在安全保险箱里，Claude 通过专用代理调用 MCP 工具，代理根据 session 拿到对应的凭证再调外部服务。整个链路里，Harness 不接触任何凭证。</p>
+<p>Anthropic 这个思路挺值得参考的：不是所有安全问题都要靠权限收窄来解决，有时候换个架构就能把问题消除掉。</p>
+<h2 id="session-不是上下文窗口">Session 不是上下文窗口</h2>
+<p>脑手分离解决了组件耦合的问题，但 Agent 跑久了还有另一个挑战：上下文管理。</p>
+<p>长时间任务经常超出 Claude 的上下文窗口。常见的应对方式都涉及不可逆的决策：compaction 把上下文压缩成摘要，memory 工具把信息写到文件，context trimming 选择性地删掉旧的工具结果或 thinking block。这些方法都能用，但有个共同的软肋，就是你很难预判未来哪些 token 会被用到。删错了就回不来了。</p>
+<p>之前有<a href="https://arxiv.org/pdf/2512.24601">研究</a>探索过一个思路：把上下文存成一个对象放在 REPL 里，模型通过写代码来过滤和切片，而不是被动接受压缩后的结果。</p>
+<p>Managed Agents 的 session 做了类似的事，但把上下文存在了 sandbox 外面。session 日志是持久化的，通过 <code>getEvents()</code> 接口让大脑按位置切片查询事件流。可以从上次读到的地方继续往下读，也可以倒回某个时刻前几个事件看看当时的背景，或者在执行某个操作前重新读一遍相关上下文。</p>
+<p><img
+  src="/images/2026-04-09-AnthropicAI-AgentKubernetes-session-context.jpg"
+  alt="Session 作为外部上下文对象"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>拿到的事件在传给 Claude 之前还可以在 Harness 里做各种变换：重组结构以提高 prompt cache 命中率，或者做其他上下文工程。这里的设计考量是把“可恢复的上下文存储”和“任意的上下文管理”分成两个关注点。前者放在 session 里保证持久和可查询，后者放在 Harness 里，怎么折腾都行。因为未来的模型需要什么样的上下文工程，现在谁也说不准，但 session 的持久性是确定需要的。</p>
+<p>用 K8s 类比的话，session 就是 PersistentVolume：数据在那里，不管哪个 Pod 来挂载都能用。上下文工程是 Pod 里的应用逻辑，随着业务需求随时可以换。</p>
+<h2 id="多脑多手">多脑多手</h2>
+<p>组件拆开之后，扩展变得自然了。</p>
+<p>先说多脑。之前大脑和手都在一个容器里，每启动一个 session 就要起一个容器。不管这次 Claude 用不用 sandbox，容器都得先跑起来：克隆仓库、启动进程、拉取待处理事件。这些全卡在 TTFT（Time to First Token）上，用户最敏感的延迟指标。</p>
+<p>拆开之后，容器只在需要时才通过工具调用启动。不需要 sandbox 的 session 直接跳过容器初始化，推理在编排层拉到 session 事件后就开始。</p>
+<p>p50 TTFT 下降约 60% ，p95 下降超过 90% 。</p>
+<p>这个优化思路在 K8s 社区一点都不陌生。这些年围绕 Pod 冷启动的优化从没停过：镜像预拉取、lazy snapshot、WASM 轻量运行时。核心逻辑都是一样的，不需要的东西别提前准备。</p>
+<p>再说多手。之前一个大脑只能操作一个容器，容器挂了就全完了。现在每只手就是一个工具调用：<code>execute(name, input) → string</code>，名字和输入进去，字符串出来。这个接口能接任何自定义工具、任何 MCP 服务器、Anthropic 自己的内置工具。Harness 不知道也不关心 sandbox 到底是一个容器、一部手机，还是一个宝可梦模拟器。</p>
+<p><img
+  src="/images/2026-04-09-AnthropicAI-AgentKubernetes-image23433.jpg"
+  alt="多手架构"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>因为手不绑定任何特定的脑，多个 Agent 之间可以互相传递工具。产品公告里提到 Managed Agents 已经在研究预览中支持多 Agent 协调，一个 Agent 可以生成和指挥其他 Agent。多脑多手的架构落地之后，这种能力是水到渠成的。</p>
+<p>Anthropic 内测的数据也挺有意思。在结构化文件生成这类任务上，比如根据 API schema 自动生成 SDK 代码和文档，相比标准的 prompting 循环，任务成功率最高提升了 10 个百分点，难题上增益最大。加上 Console 里内置的执行追踪和分析工具，每个工具调用、每次决策、每个失败点都能看到，对于把 Agent 推上生产环境的团队来说实用性不错。</p>
+<h2 id="写在最后">写在最后</h2>
+<p>读完这篇工程博客，我脑子里一直跑着一个想法：这就是 Agent 领域的 Kubernetes。</p>
+<p>K8s 当年解决的也是同一类问题。应用越来越复杂，单机跑不动了，需要一个编排层来管理容器的生命周期、网络和存储。K8s 没有规定你的应用该怎么写，它定义了一组接口，让任何应用都能跑在上面。十年过去了，底层的容器运行时从 Docker 换到了 containerd，节点从 CPU 服务器换到了 GPU 集群，但 Pod 的定义还是那个 Pod。</p>
+<p>Managed Agents 在做同样的事。它不规定 Harness 怎么写，而是把 Agent 的核心组件虚拟化成接口。Claude Code 是一个很好的 Harness，任务专用的 Agent Harness 在特定领域可能表现更好，Managed Agents 都能承载。接口固定，实现自由替换。</p>
+<p>不过有一个差异。K8s 是开源的，CNCF 社区驱动，任何云厂商都能跑。Managed Agents 是 Anthropic 的托管服务，目前只服务 Claude 生态，或许这也是为什么他们会不停封禁诸如 OpenClaw 这样的第三方平台。当然，这篇博客公开了设计理念和接口抽象的思路，即使不用 Managed Agents，这套脑手分离的架构模式也能自己实现。</p>
+<p>AI Agent 的基础设施层还在快速成型。Anthropic 在做 Managed Agents，OpenAI 有 Codex 的云端 Agent，Google 有 Vertex AI Agent Engine，最终谁成为 Agent 编排的事实标准还不好说。但有一点是确定的：Agent 的组件解耦、状态持久化、安全隔离这些需求不会消失，只会随着 Agent 能力的增长变得更重要。</p>
+<hr>
+<p>相关资源：</p>
+<ul>
+<li>原文链接：<a href="https://www.anthropic.com/engineering/managed-agents">https://www.anthropic.com/engineering/managed-agents</a></li>
+<li>产品公告：<a href="https://claude.com/blog/claude-managed-agents">https://claude.com/blog/claude-managed-agents</a></li>
+<li>Managed Agents 文档：<a href="https://platform.claude.com/docs/en/managed-agents/overview">https://platform.claude.com/docs/en/managed-agents/overview</a></li>
+<li>构建有效 Agent：<a href="https://www.anthropic.com/engineering/building-effective-agents">https://www.anthropic.com/engineering/building-effective-agents</a></li>
+<li>长时间 Agent Harness 设计：<a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">https://www.anthropic.com/engineering/harness-design-long-running-apps</a></li>
+<li>上下文工程：<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents</a></li>
+</ul>
+]]></content:encoded><dc:extent>9 min read</dc:extent></item><item><title>当 Kubernetes 遇见 AI：云厂商如何为大模型训练重塑基础设施</title><link>https://feisky.xyz/posts/2025-12-04-kubernetes%E8%B6%85%E5%A4%A7%E8%A7%84%E6%A8%A1%E9%9B%86%E7%BE%A4%E4%BA%91%E5%8E%82%E5%95%86%E5%A6%82%E4%BD%95%E4%B8%BAai%E8%AE%AD%E7%BB%83%E9%87%8D%E5%A1%91%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/</link><pubDate>Thu, 04 Dec 2025 00:00:00 +0000</pubDate><dc:creator>Pengfei Ni</dc:creator><category>AI Agent</category><category>AI</category><category>Vibe Coding</category><category>大模型</category><category>MCP</category><category>AI 编程</category><category>AI Infra</category><guid>https://feisky.xyz/posts/2025-12-04-kubernetes%E8%B6%85%E5%A4%A7%E8%A7%84%E6%A8%A1%E9%9B%86%E7%BE%A4%E4%BA%91%E5%8E%82%E5%95%86%E5%A6%82%E4%BD%95%E4%B8%BAai%E8%AE%AD%E7%BB%83%E9%87%8D%E5%A1%91%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/</guid><description>&lt;p&gt;上个月的 KubeCon 上，Google Cloud 宣布在实验环境中成功运行了 13 万节点的 GKE 集群。而在更早的 7 月，AWS 也发布了 EKS 正式支持 10 万节点集群的消息。&lt;/p&gt;&#10;&lt;p&gt;10 万节点是什么概念？按 AWS 的说法，这意味着一个集群可以容纳 160 万颗 Trainium 芯片，或者 80 万块 NVIDIA GPU。这已经不是普通的“大规模”了，基本相当于把一个小城市的算力都集中到了一起。&lt;/p&gt;</description><content:encoded><![CDATA[<p>上个月的 KubeCon 上，Google Cloud 宣布在实验环境中成功运行了 13 万节点的 GKE 集群。而在更早的 7 月，AWS 也发布了 EKS 正式支持 10 万节点集群的消息。</p>
+<p>10 万节点是什么概念？按 AWS 的说法，这意味着一个集群可以容纳 160 万颗 Trainium 芯片，或者 80 万块 NVIDIA GPU。这已经不是普通的“大规模”了，基本相当于把一个小城市的算力都集中到了一起。</p>
+<p>云厂商为什么要卷这么大规模的 Kubernetes 集群？因为 AI 公司们真的需要。</p>
+<h2 id="ai-算力的狂热竞赛">AI 算力的狂热竞赛</h2>
+<p>过去一年，AI 基础设施的规模膨胀得有些疯狂。</p>
+<p>xAI 在 2024 年 9 月上线了 Colossus 集群，10 万块 NVIDIA H100 GPU，从一个废弃工厂改造完成只用了 122 天。三个月后又翻倍到 20 万块。这个集群用来训练 Grok 3，马斯克说要做地球上最强的 AI。</p>
+<p>Meta 在 2024 年底拥有 35 万块 H100，2025 年 1 月 Zuckerberg 宣布计划年底达到 130 万块 GPU。</p>
+<p>Anthropic 的 Project Rainier 在 2025 年 10 月上线，近 50 万颗 Trainium2 芯片专门用于训练 Claude，是之前训练算力的 5 倍以上。</p>
+<p>字节跳动的 MegaScale 系统已经能支撑超过 1.2 万块 GPU 的分布式训练，在 12,288 块 GPU 上训练 175B 参数模型的 MFU 达到 55.2%。</p>
+<p>DeepSeek 用 1 万块 GPU 的集群训练出了性能惊艳的模型，还把成本控制得很低。</p>
+<p>这些数字背后有一个共同的问题。怎么把这么多 GPU 组织起来，让它们高效协同工作？</p>
+<p>答案是 Kubernetes。</p>
+<h2 id="为什么是-kubernetes">为什么是 Kubernetes？</h2>
+<p>OpenAI 从 2016 年就开始用 Kubernetes 管理深度学习基础设施。他们把 K8s 当作批处理调度系统，用自研的 autoscaler 动态扩缩容集群。用他们基础设施负责人 Christopher Berner 的话说，以前一个研究员要把实验扩展到几百块 GPU，可能需要几个月。现在用 Kubernetes，两三天就能跑起来，一两周就能扩到几百块 GPU。</p>
+<p>为什么 Kubernetes 成了 AI 基础设施的首选？</p>
+<p>把 PyTorch、TensorFlow 加上各种 CUDA 版本打包成容器镜像，不管在哪台机器上跑，环境都一样。K8s 把 GPU、CPU、内存都当成资源来管理，你告诉它“我要 1000 块 GPU 跑这个任务”，它会自动找到合适的机器、分配资源、启动容器。Kubeflow 管理训练流水线，Karpenter 自动扩缩容节点，各种 Operator 对接不同的硬件，这些工具大大降低了运维成本。同一个集群可以跑大规模预训练、小规模微调、在线推理，资源可以灵活调度。</p>
+<p>Anthropic Claude、OpenAI GPT-x、Amazon Nova、Google Gemini 等等，这些大模型底层基本都跑在 Kubernetes 上。Google Cloud 的数据显示，过去一年 GKE 上 TPU 和 GPU 的使用量增长了 900%。</p>
+<h2 id="为什么要追求单个超大集群">为什么要追求单个超大集群？</h2>
+<p>可能有人会问，10 万节点太大了，拆成 10 个 1 万节点的集群不行吗？</p>
+<p>对于一般应用来说确实可以。微服务、Web 应用这些，拆成多个小集群反而更好管理，AWS 也推荐这种“蜂窝架构”。</p>
+<p>但 AI 训练不一样。大模型训练需要成千上万的加速器作为一个整体协同工作，彼此之间要低延迟、高带宽通信。拆到不同集群，资源利用率会下降，大的预训练任务和小的微调任务本可以共享同一个资源池，拆成多个集群后每个集群都得预留余量。跨集群调度也太复杂，一个超大训练任务拆到多个集群，谁来协调？故障发现、修复、监控都会变得更麻烦。很多 ML 框架默认在单集群内运行，有全局视图，拆成多集群框架可能需要改造。</p>
+<p>AWS 在博客里也提到，像 Anthropic 这样的客户明确需要超大规模单集群，把不同规模的训练任务、微调实验和批量推理放在同一个资源池里，可以最大化利用昂贵的 AI 加速器。</p>
+<h2 id="kubernetes-原生的天花板">Kubernetes 原生的天花板</h2>
+<p>问题是，原生 Kubernetes 的设计目标是 5000 个节点。这对绝大多数企业够用了，但对 AI 训练来说，差了一到两个数量级。</p>
+<p>瓶颈在哪？</p>
+<p>etcd 是最大的瓶颈。etcd 是 K8s 的 &ldquo;大脑&rdquo;，所有集群状态都存在这里。它用 Raft 共识算法保证数据一致性，但这也意味着每次写入都要等多数节点确认。集群越大，etcd 压力越大。</p>
+<p>调度器忙不过来。K8s 调度器负责决定每个 Pod 跑在哪个节点上。默认是串行处理的，一个 Pod 调度完才处理下一个。10 万节点、几十万个 Pod，调度器就成了独木桥。</p>
+<p>API Server 压力大。所有对集群的读写操作都要经过 API Server。节点心跳、Pod 状态更新、控制器的各种操作，在超大集群里每秒要处理几万甚至十几万次请求。</p>
+<p>这些瓶颈不是简单加机器就能解决的，需要架构层面的改造。</p>
+<h2 id="aws-的方案重新发明-etcd">AWS 的方案：重新发明 etcd</h2>
+<p>AWS 选择的路线是保留 etcd 的 API，但把底层架构重新实现了一遍。</p>
+<p><img
+  src="/images/066dfe6e-6052-42fd-a5aa-b2cf11996a18.png"
+  alt=""
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>AWS 把 etcd 的 Raft 共识层替换成了内部的 journal 组件。journal 是 AWS 内部用了十多年的东西，专门做跨可用区的高速数据复制。这个改动让 etcd 副本可以自由扩展，不再受 Raft 多数派的限制。</p>
+<p>以前 etcd 的数据存在网络挂载的 EBS 磁盘上，现在直接放内存里。因为持久性已经由 journal 保证了，内存里的数据库只是为了快速读取。这个改动带来了数量级的性能提升。</p>
+<p>K8s 的不同资源类型不需要跨类型事务。AWS 把 Pod、Node、ConfigMap 等分到不同的 etcd 实例里，写吞吐直接翻了 5 倍。</p>
+<p>最终效果怎么样？10 万节点在 50 分钟内全部就绪，每分钟 2000 个节点加入集群。全集群 AMI 升级在 4 小时内完成。etcd 数据库总容量达到 32GB，存储超过 1000 万个 K8s 对象。</p>
+<p><img
+  src="/images/19320d14-e617-4a55-956f-c365a4955b66.png"
+  alt=""
+  loading="lazy"
+  decoding="async"
+/></p>
+<h2 id="google-的方案换一个数据库">Google 的方案：换一个数据库</h2>
+<p>Google 走了另一条路，直接用 Spanner 替换 etcd。</p>
+<p>2024 年 11 月，Google 先宣布 GKE 支持 6.5 万节点，可以管理 25 万个 TPU。到了 2025 年 11 月的 KubeCon，他们又展示了 13 万节点的实验结果。</p>
+<p>Spanner 是 Google 自研的全球分布式数据库，支撑着 Google 内部无数核心服务。用它来做 K8s 的后端存储，天然就有更好的扩展性。在 13 万节点的测试中，Spanner 每秒处理 1.3 万次 Lease 更新（节点心跳），完全没有瓶颈迹象。Google 认为这套方案还能继续往上扩。</p>
+<p>Google 还引入了 Kueue，一个专门为批处理任务设计的作业队列控制器。原生 K8s 调度器是 Pod 级别的，一个一个调度。Kueue 是作业级别的，可以做“全有或全无”的调度，要么整个作业的所有 Pod 都分配到资源，要么一个都不分配。</p>
+<p>这对 AI 训练特别重要。一个分布式训练任务需要 1000 个 Pod 同时启动，如果只启动了 999 个，剩下那个分配不到资源，整个任务就卡住了。Kueue 的 Gang Scheduling 能力正好解决这个问题。</p>
+<p>最终效果怎么样？13 万个 Pod 在 3 分 40 秒内调度完成。峰值抢占 3.9 万个 Pod 只用了 93 秒。Pod 吞吐稳定在每秒 1000 个。</p>
+<p><img
+  src="/images/f5cf0d16-bf52-4178-a935-1bc924a84ae8.png"
+  alt=""
+  loading="lazy"
+  decoding="async"
+/></p>
+<h2 id="两条路殊途同归">两条路，殊途同归</h2>
+<p>AWS 和 Google 的方案看起来不一样，但核心思路是相通的。</p>
+<p>**存储层是关键。**原生 etcd 的架构不适合超大规模。不管是改造它还是替换它，都要解决存储层的扩展性问题。</p>
+<p>**调度要革新。**单纯的 Pod 级调度不够用，需要作业级别的调度能力。AWS 用 Karpenter 管理节点生命周期，Google 用 Kueue 管理作业队列，都是在原生调度器之上加了一层。</p>
+<p>**API 要优化。**减少对后端存储的压力，尽可能从缓存服务请求。两家都在 API Server 层做了大量优化，比如 Kubernetes 1.31 引入的 Consistent Reads from Cache 功能。</p>
+<p>**全栈都要改。**不只是控制面，网络、存储、监控都要跟上。AWS 优化了 VPC CNI 的前缀模式，Google 用 GCS FUSE 加速数据访问，两家都做了镜像拉取加速和节点健康自动检测修复。</p>
+<h2 id="写在最后">写在最后</h2>
+<p>从 5000 节点到 6.5 万、10 万，甚至 13 万节点，Kubernetes 的扩展性边界被一次次推高。背后是 AI 对算力的需求，也是云厂商在基础设施层面的技术竞争。</p>
+<p>如果你在自建集群或者混合云环境，这些经验都值得参考。etcd 调优是基本功，但到了一定规模就要考虑架构改造。引入 Kueue 或类似的作业队列，能显著改善批处理任务的调度效率。关注社区的新特性，比如 Gang Scheduling、流式 List 响应等等。</p>
+<p>还有一个趋势值得关注，多集群方案。Google 在文章里提到，单个 GPU 功耗越来越高，NVIDIA GB200 需要 2700W，10 万节点集群的电力消耗可能达到数百兆瓦，这已经超过了单个数据中心的供电能力。未来的超大规模 AI 平台可能需要跨数据中心、跨集群的方案。MultiKueue 就是 Google 在这个方向上的探索。</p>
+<p>AWS 和 Google 走了不同的技术路线，但都证明了一件事，Kubernetes 的天花板还远没到。只要有足够的工程投入，它可以支撑起 AI 时代最苛刻的算力需求。</p>
+<hr>
+<p><strong>相关链接：</strong></p>
+<ul>
+<li>AWS 博客原文：<a href="https://aws.amazon.com/blogs/containers/under-the-hood-amazon-eks-ultra-scale-clusters/">https://aws.amazon.com/blogs/containers/under-the-hood-amazon-eks-ultra-scale-clusters/</a></li>
+<li>Google Cloud 博客原文：<a href="https://cloud.google.com/blog/products/containers-kubernetes/how-we-built-a-130000-node-gke-cluster">https://cloud.google.com/blog/products/containers-kubernetes/how-we-built-a-130000-node-gke-cluster</a></li>
+</ul>
+]]></content:encoded><dc:extent>7 min read</dc:extent></item><item><title>CNCF AI 技术雷达报告解读：AI 推理、ML 编排与Agentic AI 工具</title><link>https://feisky.xyz/posts/2025-11-13-ai-radar/</link><pubDate>Thu, 13 Nov 2025 22:00:00 +0800</pubDate><dc:creator>Pengfei Ni</dc:creator><category>AI</category><category>Vibe Coding</category><category>AI Agent</category><category>Kubernetes</category><category>AI Infra</category><category>AI 编程</category><guid>https://feisky.xyz/posts/2025-11-13-ai-radar/</guid><description>&lt;p&gt;CNCF 在刚刚举办的 KubeCon NA 发布了最新一期技术雷达报告，这次聚焦三个核心领域：AI 推理工具与引擎、机器学习编排工具，还有最近很火的 Agentic AI 平台与系统。报告基于 300 多位专业开发者在 2025 年第三季度的真实使用体验，给技术选型提供了不少参考。&lt;/p&gt;</description><content:encoded><![CDATA[<p>CNCF 在刚刚举办的 KubeCon NA 发布了最新一期技术雷达报告，这次聚焦三个核心领域：AI 推理工具与引擎、机器学习编排工具，还有最近很火的 Agentic AI 平台与系统。报告基于 300 多位专业开发者在 2025 年第三季度的真实使用体验，给技术选型提供了不少参考。</p>
 <p><img
   src="/images/15160248-0a41-4869-b985-9fc7b37e0301.png"
   alt="image-20251114175551443"
@@ -419,4 +1113,128 @@
 <li>CNCF官方新闻稿:<a href="https://www.cncf.io/announcements/2025/11/11/cncf-and-slashdata-report-finds-leading-ai-tools-gaining-adoption-in-cloud-native-ecosystems/">https://www.cncf.io/announcements/2025/11/11/cncf-and-slashdata-report-finds-leading-ai-tools-gaining-adoption-in-cloud-native-ecosystems/</a></li>
 <li>CNCF项目列表:<a href="https://www.cncf.io/projects/">https://www.cncf.io/projects/</a></li>
 </ul>
-]]></content:encoded><dc:extent>7 min read</dc:extent></item></channel></rss>
+]]></content:encoded><dc:extent>7 min read</dc:extent></item><item><title>Kubernetes 迎来智能体时代：Agent Sandbox 解决 AI 代码执行安全难题</title><link>https://feisky.xyz/posts/2025-11-12-kubernetes%E8%BF%8E%E6%9D%A5%E6%99%BA%E8%83%BD%E4%BD%93%E6%97%B6%E4%BB%A3-agent-sandbox%E8%A7%A3%E5%86%B3ai%E4%BB%A3%E7%A0%81%E6%89%A7%E8%A1%8C%E5%AE%89%E5%85%A8%E9%9A%BE%E9%A2%98/</link><pubDate>Wed, 12 Nov 2025 22:00:00 +0800</pubDate><dc:creator>Pengfei Ni</dc:creator><category>AI</category><category>Vibe Coding</category><category>AI Agent</category><category>Kubernetes</category><category>AI 编程</category><category>AI Infra</category><guid>https://feisky.xyz/posts/2025-11-12-kubernetes%E8%BF%8E%E6%9D%A5%E6%99%BA%E8%83%BD%E4%BD%93%E6%97%B6%E4%BB%A3-agent-sandbox%E8%A7%A3%E5%86%B3ai%E4%BB%A3%E7%A0%81%E6%89%A7%E8%A1%8C%E5%AE%89%E5%85%A8%E9%9A%BE%E9%A2%98/</guid><description>&lt;p&gt;AI Agent 正在改变整个软件行业的游戏规则。&lt;/p&gt;&#10;&lt;p&gt;AI Agent 可以自主规划并执行复杂的多步骤任务，任何已有的软件都有机会借助 AI Agent 的赋能实现真正的智能化。&lt;/p&gt;&#10;&lt;p&gt;但是，在功能强大的同时，AI Agent 也有很多的不确定行为，包括生成的代码、执行的命令、浏览器的操作等等都无法事先预测，更不用说还需要防范提示词注入攻击。如果缺少强有力的安全和运维保障，这些不确定性很高的 Agent 可能会带来巨大风险。&lt;/p&gt;</description><content:encoded><![CDATA[<p>AI Agent 正在改变整个软件行业的游戏规则。</p>
+<p>AI Agent 可以自主规划并执行复杂的多步骤任务，任何已有的软件都有机会借助 AI Agent 的赋能实现真正的智能化。</p>
+<p>但是，在功能强大的同时，AI Agent 也有很多的不确定行为，包括生成的代码、执行的命令、浏览器的操作等等都无法事先预测，更不用说还需要防范提示词注入攻击。如果缺少强有力的安全和运维保障，这些不确定性很高的 Agent 可能会带来巨大风险。</p>
+<p>此外，AI Agent 还有一些传统应用没有的基础设施需求，最突出的就是需要编排数千个沙箱作为临时环境，快速创建和删除，同时还要确保网络访问是受控的。</p>
+<p>说到运行 AI Agent，Kubernetes 凭借其成熟、安全和可扩展性，确实是最合适的选择。但即使是 Kubernetes，也需要进一步演进，才能更好地满足 AI Agent 的执行。</p>
+<p>Agent Sandbox 项目就是 Kubernetes 朝这个方向迈出的重要一步。在刚刚召开的 2025 年 KubeCon NA 大会上，Google 正式发布了 <strong>Agent Sandbox</strong>——一个专门为 AI Agent 代码执行设计的开源项目。本文就带你一起来看看这个项目的由来。</p>
+<h2 id="传统容器隔离为什么不够用">传统容器隔离为什么不够用？</h2>
+<p>Kubernetes 已经采用容器进行应用的隔离，但在 AI Agent 场景里面，仅靠容器的隔离是不够的。</p>
+<p>容器会共享宿主机内核，一旦某个容器中的恶意代码找到内核漏洞，就可以突破容器边界，访问宿主机或其他容器的数据，也就是有容器逃逸风险。</p>
+<p>对于传统应用来说，这个风险是可控的。代码是开发者编写的，经过了层层测试和审核，可以假定它是可信的。但 AI Agent 场景完全不同。</p>
+<p>AI Agent 生成的代码是实时的、动态的，没有经过任何审核流程。它可能写出完全正常的数据分析脚本，也可能不小心生成访问敏感文件的命令。开发者无法提前知道它会做什么。而且一个 AI 应用可能同时服务数千个用户，每个用户的请求都需要一个独立的沙箱环境。这意味着需要在几秒钟内创建和销毁数千个沙箱，而且每个沙箱都必须确保严格隔离。</p>
+<p>还有个问题是网络隔离的粒度。AI Agent 可能需要访问外部 API 来完成任务，但又不希望它随意访问内网资源或者向外传输敏感数据。传统容器的网络隔离粒度不够细，很难做到精确控制。</p>
+<p>Google 在发布 Agent Sandbox 时明确表示：<strong>为 AI Agent 提供内核级隔离是非协商的需求</strong>（non-negotiable）。这不是过度设计，而是 AI 时代基础设施的刚需。</p>
+<h2 id="agent-sandbox-怎么解决这些问题">Agent Sandbox 怎么解决这些问题？</h2>
+<p>Agent Sandbox 是 Kubernetes 推出的一个新的 CRD 资源，专门用来管理 AI Agent 的代码执行环境。它跟 Pod、Deployment、StatefulSet 一样，是 Kubernetes 生态里的一个新“公民”，但专为 AI Agent 场景优化。</p>
+<p>这个项目是 Google 联合 Kubernetes 社区开发的，由 Kubernetes SIG Apps 维护。</p>
+<p>你可能会问，Kubernetes 已经有 StatefulSet 了，为什么还要造一个新轮子？</p>
+<p>StatefulSet 确实可以管理有状态的工作负载，但它的设计目标是“有序、稳定的副本集”。比如运行 3 个 MySQL 实例，每个实例有编号（mysql-0、mysql-1、mysql-2），重启后编号不变。</p>
+<p>但 AI Agent 的需求不一样。每个用户需要一个独立的沙箱环境，不需要副本。沙箱的生命周期可能只有几分钟，需要极快的启动速度。还有“休眠”功能，当用户暂时不用时，把沙箱挂起节省资源，需要时快速恢复。</p>
+<p>用 StatefulSet 来管理这种场景，不是做不到，但肯定不是最优解。</p>
+<p>Agent Sandbox 提供了几个关键能力。每个 Sandbox 有稳定的主机名和网络标识，重启后保持不变。可以配置持久卷，数据在沙箱重启后依然保留。支持定时删除、暂停、恢复等操作。通过 SandboxTemplate 定义可复用的配置，避免重复劳动。</p>
+<p>除了核心的 Sandbox CRD，Agent Sandbox 还提供了三个扩展组件：</p>
+<ul>
+<li>SandboxTemplate 用来定义可复用的沙箱模板，比如Python 3.11 环境、Node.js 20 环境。</li>
+<li>SandboxClaim 让用户只需要声明“我需要一个 Python 环境”，系统就自动从模板创建。</li>
+<li>SandboxWarmPool 是预热沙箱池，提前创建好一批沙箱，需要时直接分配，大幅降低启动延迟。</li>
+</ul>
+<p>这些组件的设计理念跟 Kubernetes 的 PVC（持久卷声明）和 StorageClass 很像。用户不需要关心底层细节，只需要声明需求，系统自动满足。</p>
+<h2 id="强隔离--高性能技术实现揭秘">强隔离 + 高性能：技术实现揭秘</h2>
+<p>Agent Sandbox 的核心挑战是：如何在保证强隔离的同时，还能做到快速启动？</p>
+<h3 id="隔离层gvisor-和-kata-containers">隔离层：gVisor 和 Kata Containers</h3>
+<p>Agent Sandbox 底层支持两种隔离技术：<strong>gVisor</strong> 和 <strong>Kata Containers</strong>。</p>
+<p>gVisor 是 Google 开源的一个“用户态内核”。传统容器直接调用宿主机内核，而 gVisor 在中间加了一层。容器的系统调用先经过 gVisor 处理，gVisor 再决定是否转发给真正的内核。即使恶意代码找到了内核漏洞，它攻击的也是 gVisor 这层防护，而不是真正的内核。</p>
+<p>Kata Containers 则采用了另一种思路：为每个容器创建一个轻量级虚拟机。虚拟机有自己独立的内核，跟宿主机完全隔离。这种隔离级别更高，但启动速度相对慢一些。</p>
+<p>Agent Sandbox 同时支持这两种技术，用户可以根据自己的安全需求选择。在 GKE（Google Kubernetes Engine）上，Google 还提供了托管的 GKE Sandbox，底层用的就是 gVisor。不需要自己维护 gVisor，直接用就行。</p>
+<h3 id="性能优化从分钟到亚秒">性能优化：从分钟到亚秒</h3>
+<p>光有强隔离还不够，AI Agent 场景对性能的要求也很高。用户发了个请求，等了 2 分钟才看到沙箱启动完成，体验肯定很差。</p>
+<p>Agent Sandbox 用了两个关键技术来解决启动速度问题。</p>
+<p><strong>预热池（Warm Pool）</strong></p>
+<p>预热池的思路很简单。提前创建好一批沙箱，放在“池子”里待命。当用户发起请求时，直接从池子里拿一个现成的沙箱，用完再放回池子。</p>
+<p>通过预热池，Agent Sandbox 可以把启动延迟降到亚秒级，相比冷启动提升了 90%。</p>
+<p><strong>快照恢复（Pod Snapshots）</strong></p>
+<p>这是 GKE 独家提供的功能。</p>
+<p>可以把一个运行中的 Pod 完整地拍个快照，保存它的内存状态、文件系统、进程信息等等。之后需要恢复时，直接从快照启动，几秒钟就能回到之前的运行状态。</p>
+<p>这个功能特别有用。把 Python 环境、依赖库都装好，拍个快照，之后每次启动直接用快照，省掉了漫长的 <code>pip install</code> 过程。用户暂时不用沙箱时，拍快照然后销毁 Pod，节省计算资源。用户回来时，从快照恢复，几乎感觉不到中断。</p>
+<p>Pod Snapshots 不仅支持 CPU 工作负载，还支持 GPU 工作负载。对于需要 GPU 的 AI 推理任务，可以把模型加载到 GPU 后拍快照，下次启动直接跳过模型加载阶段。</p>
+<p>根据 Google 的测试数据，传统容器冷启动需要 10-30 秒，资源占用中等。Agent Sandbox 配合 Warm Pool 启动时间小于 1 秒，但池子会预占用一些资源。Agent Sandbox 配合 Pod Snapshots 启动时间 2-5 秒，空闲时不占资源。</p>
+<p>Warm Pool 和 Pod Snapshots 适用于不同场景。高并发场景用 Warm Pool，牺牲一些资源换取极致速度。成本敏感场景用 Pod Snapshots，启动慢几秒，但空闲时不占资源。</p>
+<h2 id="为-ai-工程师设计的体验">为 AI 工程师设计的体验</h2>
+<p>Agent Sandbox 有个很重要的设计理念：<strong>AI 工程师不应该被迫成为 Kubernetes 专家</strong>。</p>
+<p>写过 Kubernetes 的 YAML 配置的人都知道那有多繁琐。一个简单的应用，可能要写几十行 YAML，配置 Pod、Service、Ingress、ConfigMap…… 对于专注于 AI 模型和应用逻辑的工程师来说，这些基础设施细节是个巨大的负担。</p>
+<p>Agent Sandbox 提供了一个 Python SDK，用几行 Python 代码就能完成沙箱的整个生命周期管理。</p>
+<h3 id="代码示例">代码示例</h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">agentic_sandbox</span> <span class="kn">import</span> <span class="n">Sandbox</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 使用上下文管理器创建沙箱</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sandbox</span><span class="p">(</span><span class="n">template_name</span><span class="o">=</span><span class="s2">&#34;python3-template&#34;</span><span class="p">,</span> <span class="n">namespace</span><span class="o">=</span><span class="s2">&#34;ai-agents&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">sandbox</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># 在沙箱中执行代码</span>
+</span></span><span class="line"><span class="cl">    <span class="n">result</span> <span class="o">=</span> <span class="n">sandbox</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">&#34;print(&#39;Hello from inside the sandbox!&#39;)&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 沙箱会在 with 块结束时自动清理</span>
+</span></span></code></pre></div><p>就这么简单。不需要写一行 YAML，不需要懂什么是 CRD，不需要关心底层是 gVisor 还是 Kata Containers。</p>
+<p>SDK 帮你做了这些事情：根据模板名称找到对应的 SandboxTemplate，创建 Sandbox 资源，等待 Pod 启动完成，建立到沙箱的连接，执行代码并返回结果，清理资源。</p>
+<p>这种设计体现了一个重要的工程理念：关注点分离（Separation of Concerns）。</p>
+<p>AI 工程师关注的是：我需要一个 Python 环境来运行代码。平台工程师关注的是：这个环境用什么隔离技术、怎么配置网络策略、如何监控和告警。</p>
+<p>Agent Sandbox 通过模板机制实现了这种分离。平台工程师定义好各种 SandboxTemplate（Python 3.11、Node.js 20、带 GPU 的环境等），AI 工程师只需要指定模板名称，就能获得一个配置好的沙箱。</p>
+<p>AI 工程师可以专注于业务逻辑，平台工程师可以持续优化底层配置，互不干扰。</p>
+<h2 id="如何上手">如何上手？</h2>
+<p>想试试 Agent Sandbox 的话，上手其实很简单。</p>
+<p>Agent Sandbox 的安装只需要一条 kubectl 命令：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 查询最新版本号</span>
+</span></span><span class="line"><span class="cl"><span class="nv">VERSION</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>curl -s <span class="s1">&#39;https://api.github.com/repos/kubernetes-sigs/agent-sandbox/releases/latest&#39;</span> <span class="p">|</span> jq -r <span class="s1">&#39;.tag_name&#39;</span><span class="k">)</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 安装核心组件</span>
+</span></span><span class="line"><span class="cl">kubectl apply -f <span class="s2">&#34;https://github.com/kubernetes-sigs/agent-sandbox/releases/download/</span><span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span><span class="s2">/manifest.yaml&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 如果需要扩展功能(模板、预热池等),安装扩展组件</span>
+</span></span><span class="line"><span class="cl">kubectl apply -f <span class="s2">&#34;https://github.com/kubernetes-sigs/agent-sandbox/releases/download/</span><span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span><span class="s2">/extensions.yaml&#34;</span>
+</span></span></code></pre></div><p>安装完成后，用 <code>kubectl get crd</code> 检查是否成功，应该能看到 <code>sandboxes.agents.x-k8s.io</code> 这个 CRD。</p>
+<p>最简单的方式是用 YAML 创建一个 Sandbox：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">agents.x-k8s.io/v1alpha1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">Sandbox</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">metadata</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">my-first-sandbox</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">podTemplate</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">containers</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">python-env</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">python:3.12</span><span class="w">
+</span></span></span></code></pre></div><p>保存为 <code>sandbox.yaml</code>，然后执行：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl apply -f sandbox.yaml
+</span></span></code></pre></div><p>几秒钟后，就有了一个运行 Python 3.12 的沙箱环境。可以用 <code>kubectl exec</code> 进入沙箱：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl <span class="nb">exec</span> -it my-first-sandbox -- /bin/bash
+</span></span></code></pre></div><p>如果用的是 GKE，可以利用托管的 GKE Sandbox 和 Pod Snapshots：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 创建启用了 Sandbox 的节点池</span>
+</span></span><span class="line"><span class="cl">gcloud container node-pools create agent-pool <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --cluster<span class="o">=</span>my-cluster <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --sandbox <span class="nv">type</span><span class="o">=</span>gvisor
+</span></span></code></pre></div><p>在 Sandbox spec 中指定使用 gVisor 运行时：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">agents.x-k8s.io/v1alpha1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">Sandbox</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">metadata</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">secure-sandbox</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">podTemplate</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">runtimeClassName</span><span class="p">:</span><span class="w"> </span><span class="l">gvisor </span><span class="w"> </span><span class="c"># 使用 gVisor 运行时</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">containers</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">python-env</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">python:3.12</span><span class="w">
+</span></span></span></code></pre></div><p>需要提醒你的是，Agent Sandbox 目前处于 Alpha 阶段（v1alpha1），还在快速进化中，上述提到的 API 和对应实现都有可能还会继续变化，在使用时需要保持关注。</p>
+<h2 id="写在最后">写在最后</h2>
+<p>AI Agent 正在改变我们构建软件的方式。从被动的“工具”到主动的“智能体”，从确定性的逻辑到非确定性的推理，这些变化对基础设施提出了全新的要求。</p>
+<p>Agent Sandbox 是 Kubernetes 社区对这些挑战的回应。用强隔离保证安全，用预热池和快照恢复保证性能，用简洁的 API 降低使用门槛。这些特性的发布其实也标志着 Kubernetes 不仅可以作为容器编排平台，更是一个理想的智能体编排平台。</p>
+<p>如果你正在构建 AI Infra，正在解决编排 AI Agent 的难题，Agent Sandbox 值得关注。</p>
+<hr>
+<p><strong>参考资料</strong></p>
+<ul>
+<li>Agent Sandbox 官方文档：<a href="https://agent-sandbox.sigs.k8s.io/">https://agent-sandbox.sigs.k8s.io/</a></li>
+<li>GitHub 仓库：<a href="https://github.com/kubernetes-sigs/agent-sandbox">https://github.com/kubernetes-sigs/agent-sandbox</a></li>
+<li>Google Cloud 博客：<a href="https://cloud.google.com/blog/products/containers-kubernetes/agentic-ai-on-kubernetes-and-gke">Introducing Agent Sandbox： Strong guardrails for agentic AI on Kubernetes and GKE</a></li>
+</ul>
+]]></content:encoded><dc:extent>8 min read</dc:extent></item></channel></rss>
