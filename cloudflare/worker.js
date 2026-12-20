@@ -55,7 +55,7 @@ export default {
     }
 
     const origin = await fetch(request);
-    if (!isPage || !(origin.headers.get("Content-Type") || "").startsWith("text/html")) {
+    if (!isPage || !origin.ok || !(origin.headers.get("Content-Type") || "").startsWith("text/html")) {
       return origin;
     }
     const res = new Response(origin.body, origin);

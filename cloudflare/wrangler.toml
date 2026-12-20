@@ -2,7 +2,7 @@
 # Content still lives only on GitHub Pages; this Worker just negotiates Markdown and adds headers.
 # Requires the feisky.xyz DNS record to be Proxied (orange cloud), SSL/TLS mode Full.
 # Deploy: cd cloudflare && wrangler deploy
-# Set outside this file via the API (check after redeploys):
+# Set outside this file via the API. `wrangler deploy` RESETS fail_open, re-apply it after every deploy:
 #   - route feisky.xyz/* has request_limit_fail_open = true (over the free quota, requests go straight to origin)
 #   - route feisky.xyz/images/* has no script, so images skip the Worker
 name = "feisky-agent-ready"
