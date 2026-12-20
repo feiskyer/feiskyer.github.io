@@ -1,0 +1,23 @@
+{{- /* /index.json: every post with its Markdown twin, newest first.
+     Read by the agent skill (/.well-known/agent-skills/) and the WebMCP tools in site.js. */ -}}
+{{- $posts := slice -}}
+{{- range (where .Site.RegularPages "Section" "posts").ByDate.Reverse -}}
+  {{- $md := "" -}}
+  {{- with .OutputFormats.Get "markdown" }}{{ $md = .Permalink }}{{ end -}}
+  {{- $posts = $posts | append (dict
+      "title" .Title
+      "url" .Permalink
+      "markdown" $md
+      "date" (.Date.Format "2006-01-02")
+      "description" .Description
+      "tags" (.Params.tags | default slice)
+      "readingTime" .ReadingTime) -}}
+{{- end -}}
+{{- dict
+    "name" .Site.Title
+    "description" (.Site.Params.meta.description | default .Site.Params.description)
+    "url" .Site.BaseURL
+    "author" (.Site.Params.author | default "Pengfei Ni")
+    "license" (.Site.Params.seo.license | default "CC BY-SA 4.0")
+    "count" (len $posts)
+    "posts" $posts | jsonify -}}

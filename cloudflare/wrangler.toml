@@ -1,0 +1,15 @@
+# Edge layer in front of GitHub Pages for agent readiness (https://isitagentready.com/).
+# Content still lives only on GitHub Pages; this Worker just negotiates Markdown and adds headers.
+# Requires the feisky.xyz DNS record to be Proxied (orange cloud), SSL/TLS mode Full.
+# Deploy: cd cloudflare && wrangler deploy
+# Set outside this file via the API (check after redeploys):
+#   - route feisky.xyz/* has request_limit_fail_open = true (over the free quota, requests go straight to origin)
+#   - route feisky.xyz/images/* has no script, so images skip the Worker
+name = "feisky-agent-ready"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "feisky.xyz/*", zone_name = "feisky.xyz" },
+]

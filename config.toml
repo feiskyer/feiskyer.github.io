@@ -24,8 +24,29 @@ enableGitInfo = true
   isPlainText = true
   notAlternative = true
 
+# Agent readiness (https://isitagentready.com/)
+# Markdown twin of every page at <permalink>index.md; head gets rel=alternate via header/feeds.html
+[outputFormats.Markdown]
+  mediaType = "text/markdown"
+  baseName = "index"
+  isPlainText = true
+  rel = "alternate"
+
+# Agent Skills discovery index (RFC v0.2.0): /.well-known/agent-skills/index.json
+[outputFormats.AgentSkills]
+  mediaType = "application/json"
+  path = ".well-known/agent-skills"
+  baseName = "index"
+  isPlainText = true
+  notAlternative = true
+
+# Machine-readable post index (/index.json), used by the agent skill and WebMCP tools
+[outputFormats.JSON]
+  notAlternative = true
+
 [outputs]
-  home = ["HTML", "RSS", "LLMS"]
+  home = ["HTML", "RSS", "LLMS", "JSON", "AgentSkills"]
+  page = ["HTML", "Markdown"]
 
 [params]
   author = "Pengfei Ni"

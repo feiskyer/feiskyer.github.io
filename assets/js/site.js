@@ -1,6 +1,7 @@
 /* Feisky: the whole site's script. Everything here answers something the
    reader does (scrolling, hovering, typing, clicking); nothing is required
-   to read the site. */
+   to read the site. The one exception is webMcp(), which only registers
+   read-only tools for in-browser AI agents and fetches nothing until called. */
 (function () {
   "use strict";
 
@@ -146,6 +147,86 @@
     root.addEventListener("mouseleave", function () { tip.hidden = true; });
   }
 
-  function init() { article(); codeBlocks(); filter(); skyline(); }
+  /* ---- WebMCP: read-only tools for in-browser agents (https://webmachinelearning.github.io/webmcp/) ---- */
+  function webMcp() {
+    var tm = window.toolManager, mc = document.modelContext || navigator.modelContext;
+    if (!(tm && tm.registerTool) && !(mc && mc.registerTool)) { return; }
+
+    var index = null;
+    function posts() {
+      if (!index) {
+        index = fetch("/index.json").then(function (r) {
+          if (!r.ok) { throw new Error("index.json: HTTP " + r.status); }
+          return r.json();
+        }).then(function (d) { return d.posts; });
+        index.catch(function () { index = null; });
+      }
+      return index;
+    }
+
+    var tools = [{
+      name: "search_posts",
+      title: "搜索文章",
+      description: "Search Feisky's blog posts (Chinese; AI agents, AI coding, AI infra, Kubernetes, eBPF) by keywords matched against title, description and tags. Returns newest first, each with its URL and Markdown URL.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          query: { type: "string", description: "Space-separated keywords; every keyword must match. Empty returns the latest posts." },
+          limit: { type: "integer", minimum: 1, maximum: 50, default: 10 }
+        }
+      },
+      outputSchema: { type: "object", properties: { total: { type: "integer" }, posts: { type: "array", items: { type: "object" } } } },
+      execute: function (input) {
+        var words = String((input && input.query) || "").toLowerCase().split(/\s+/).filter(Boolean);
+        var limit = Math.min(Math.max(parseInt(input && input.limit, 10) || 10, 1), 50);
+        return posts().then(function (all) {
+          var hits = all.filter(function (p) {
+            var text = (p.title + " " + p.description + " " + p.tags.join(" ")).toLowerCase();
+            return words.every(function (w) { return text.indexOf(w) !== -1; });
+          });
+          return { total: hits.length, posts: hits.slice(0, limit) };
+        });
+      }
+    }, {
+      name: "get_post_markdown",
+      title: "读取文章 Markdown",
+      description: "Get the full Markdown source of a post on this site, given its page URL or path (for example a url returned by search_posts).",
+      inputSchema: {
+        type: "object",
+        properties: { url: { type: "string", description: "Post URL or path on this site, e.g. /posts/2025-11-19-gemini-3/" } },
+        required: ["url"]
+      },
+      outputSchema: { type: "object", properties: { url: { type: "string" }, markdown: { type: "string" } } },
+      execute: function (input) {
+        var u = new URL(String(input.url), location.origin);
+        if (u.origin !== location.origin || u.pathname.indexOf("/posts/") !== 0) {
+          return Promise.reject(new Error("Only post URLs on " + location.origin + " are supported."));
+        }
+        var page = u.pathname.replace(/index\.(md|html)$/, "").replace(/\/?$/, "/");
+        return fetch(page + "index.md").then(function (r) {
+          if (!r.ok) { throw new Error("No Markdown for " + page + " (HTTP " + r.status + ")"); }
+          return r.text();
+        }).then(function (md) { return { url: location.origin + page, markdown: md }; });
+      }
+    }];
+
+    function warn(e) { if (window.console) { console.warn("WebMCP registration failed:", e); } }
+    tools.forEach(function (t) {
+      var annotations = { readOnlyHint: true }, result;
+      try {
+        if (tm && tm.registerTool) {
+          result = tm.registerTool({
+            name: t.name, title: t.title, annotations: annotations, execute: t.execute,
+            naturalLanguageProperties: { description: t.description, inputSchema: t.inputSchema, outputSchema: t.outputSchema }
+          });
+        } else {
+          result = mc.registerTool({ name: t.name, title: t.title, description: t.description, inputSchema: t.inputSchema, annotations: annotations, execute: t.execute });
+        }
+        if (result && result.catch) { result.catch(warn); }
+      } catch (e) { warn(e); }
+    });
+  }
+
+  function init() { article(); codeBlocks(); filter(); skyline(); webMcp(); }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
 })();

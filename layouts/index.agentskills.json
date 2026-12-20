@@ -1,0 +1,16 @@
+{{- /* Agent Skills discovery index, https://github.com/cloudflare/agent-skills-discovery-rfc (v0.2.0).
+     Each SKILL.md lives in assets/agent-skills/<name>/ and is rendered as a template;
+     the digest is computed from the published bytes, so it can never drift. */ -}}
+{{- $skills := slice -}}
+{{- range resources.Match "agent-skills/*/SKILL.md" -}}
+  {{- $name := path.Base (path.Dir .Name) -}}
+  {{- $skill := . | resources.ExecuteAsTemplate (printf ".well-known/agent-skills/%s/SKILL.md" $name) $ -}}
+  {{- $desc := index (findRESubmatch `(?m)^description:\s*(.+)$` $skill.Content 1) 0 1 -}}
+  {{- $skills = $skills | append (dict
+      "name" $name
+      "type" "skill-md"
+      "description" $desc
+      "url" $skill.RelPermalink
+      "digest" (printf "sha256:%s" (crypto.SHA256 $skill.Content))) -}}
+{{- end -}}
+{{- dict "$schema" "https://schemas.agentskills.io/discovery/0.2.0/schema.json" "skills" $skills | jsonify -}}

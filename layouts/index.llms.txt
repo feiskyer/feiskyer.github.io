@@ -9,10 +9,17 @@
 - 全部文章：{{ .Site.BaseURL }}posts/
 - GitHub：https://github.com/feiskyer
 
+## 机器可读入口
+
+- 文章索引（JSON，含每篇文章的 Markdown 地址）：{{ .Site.BaseURL }}index.json
+- 单篇文章的 Markdown 原文：在文章链接后加 `index.md`，下方列表已直接指向 Markdown 版本
+- Agent Skills：{{ .Site.BaseURL }}.well-known/agent-skills/index.json
+- RSS：{{ .Site.BaseURL }}index.xml
+
 ## 全部文章
 
 {{ range (where .Site.RegularPages "Section" "posts").ByDate.Reverse -}}
-- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}：{{ . }}{{ end }} ({{ .Date.Format "2006-01-02" }})
+- [{{ .Title }}]({{ with .OutputFormats.Get "markdown" }}{{ .Permalink }}{{ end }}){{ with .Description }}：{{ . }}{{ end }} ({{ .Date.Format "2006-01-02" }})
 {{ end }}
 ## 主题索引
 
