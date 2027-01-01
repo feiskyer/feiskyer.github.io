@@ -1,4 +1,111 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>提示词 | Feisky</title><link>https://feisky.xyz/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D/</link><description>Feisky（倪朋飞）的技术博客。Kubernetes 项目维护者、极客时间专栏作者，专注 AI Agent、AI 编程（Claude Code / Codex）与 AI Infra 的工程实践：先动手跑通，再写清楚。</description><generator>Hugo 0.172.4</generator><language>zh-CN</language><managingEditor>Pengfei Ni</managingEditor><webMaster>Pengfei Ni</webMaster><lastBuildDate>Sun, 20 Dec 2026 01:07:44 +0000</lastBuildDate><atom:link href="https://feisky.xyz/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D/index.xml" rel="self" type="application/rss+xml"/><item><title>对 Claude Code 和 Codex 越客气，它越敷衍：土豆姐的“妄想式提示词”全解析</title><link>https://feisky.xyz/posts/2026-12-08-delusional-prompting/</link><pubDate>Tue, 08 Dec 2026 10:00:00 +0800</pubDate><dc:creator>Pengfei Ni</dc:creator><category>AI 编程</category><category>Claude Code</category><category>Codex</category><category>提示词</category><category>Agent 工程</category><guid>https://feisky.xyz/posts/2026-12-08-delusional-prompting/</guid><description>&lt;p&gt;之前我在&lt;a href="https://mp.weixin.qq.com/s/9mExWcQPlkxHsmt8JlzI8g"&gt;《烧了 20 亿 token 总结的 Codex 使用指南》&lt;/a&gt;里写过一个结论：没有验证的 Goal，其实只是愿望。&lt;/p&gt;&#10;&lt;p&gt;不过最近用 Claude Code 和 Codex 跑重活的时候，我越来越觉得还有另一半问题被忽略了。哪怕你的仓库里已经配了测试和验证，如果你提需求的时候还是太客气、太保守，比如“帮我优化一下这段性能”“顺手整理下冗余代码”“给这个 bug 补个测试”，模型往往就会顺着你的客气去敷衍交差。改两个局部变量、抽一个无关痛痒的小函数，然后告诉你改好了。&lt;/p&gt;</description><content:encoded><![CDATA[<p>之前我在<a href="https://mp.weixin.qq.com/s/9mExWcQPlkxHsmt8JlzI8g">《烧了 20 亿 token 总结的 Codex 使用指南》</a>里写过一个结论：没有验证的 Goal，其实只是愿望。</p>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>提示词 | Feisky</title><link>https://feisky.xyz/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D/</link><description>Feisky（倪朋飞）的技术博客。Kubernetes 项目维护者、极客时间专栏作者，专注 AI Agent、AI 编程（Claude Code / Codex）与 AI Infra 的工程实践：先动手跑通，再写清楚。</description><generator>Hugo 0.174.0</generator><language>zh-CN</language><managingEditor>Pengfei Ni</managingEditor><webMaster>Pengfei Ni</webMaster><lastBuildDate>Fri, 01 Jan 2027 11:36:45 +0000</lastBuildDate><atom:link href="https://feisky.xyz/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D/index.xml" rel="self" type="application/rss+xml"/><item><title>我让 ChatGPT 做了一次年终盘点，它发现了我自己没意识到的短板</title><link>https://feisky.xyz/posts/2026-12-23-chatgpt-year-end-self-review/</link><pubDate>Wed, 23 Dec 2026 10:00:00 +0800</pubDate><dc:creator>Pengfei Ni</dc:creator><category>ChatGPT</category><category>Agent Skills</category><category>提示词</category><category>年终盘点</category><guid>https://feisky.xyz/posts/2026-12-23-chatgpt-year-end-self-review/</guid><description>&lt;p&gt;前两天，我把自己每天都在使用的 &lt;a href="https://feisky.xyz/posts/2026-12-21-claude-code-codex-skills-keep-list/"&gt;Codex Skills&lt;/a&gt; 盘点了一遍，发现很多 Skills 都没用了，更没必要默认加载，白白浪费宝贵的上下文空间。&lt;/p&gt;&#10;&lt;p&gt;随后，又让 ChatGPT 把我自己过去一年的工作和学习也盘点了一下，结果发现了很多我没意识到的问题。&lt;/p&gt;</description><content:encoded><![CDATA[<p>前两天，我把自己每天都在使用的 <a href="/posts/2026-12-21-claude-code-codex-skills-keep-list/">Codex Skills</a> 盘点了一遍，发现很多 Skills 都没用了，更没必要默认加载，白白浪费宝贵的上下文空间。</p>
+<p>随后，又让 ChatGPT 把我自己过去一年的工作和学习也盘点了一下，结果发现了很多我没意识到的问题。</p>
+<p>我用的是前几天在即刻上看到的 @Garin 加加林 分享的一条提示词，让 ChatGPT 结合我们过去一年的聊天记录，帮我做一次职业能力盘点。</p>
+<p>一共六个问题，完整的提示词放在了文末。</p>
+<p>其中第一个问题，就让我想了很久。</p>
+<blockquote>
+<p>我目前正在投入大量时间学习的东西，哪些会在未来三年迅速贬值？</p>
+</blockquote>
+<p>ChatGPT 列出来的几项可能迅速贬值的能力，居然就是我最眼熟的事情：追新模型的用法、研究 AI 工具的使用技巧、琢磨提示词怎么写效果最好、打磨 Skills 让流程更稳定等等。对于提示词，前段时间我还专门写过一篇<a href="/posts/2026-12-08-delusional-prompting/">妄想式提示词</a>，整理了几套方便复用的模板。</p>
+<p>不过，跟它继续聊下去之后，我发现自己还有一个更大的问题。这个问题以前我还真没意识到。</p>
+<h2 id="最近很火的大睡理论我还真碰上过">最近很火的大睡理论，我还真碰上过</h2>
+<p>最近 AI 圈有个挺有意思的说法，叫“大睡理论”。也就是说，同一个问题，你调了一个月的提示词，写了好几个 Skill，终于搞定了。另一个人睡了一个月，起来正好赶上新模型发布，一句话也搞定了。</p>
+<p><img
+  src="/images/2026-12-23-chatgpt-year-end-self-review-00-big-sleep.png"
+  alt="一个人调了一个月提示词，另一个人刚睡醒就赶上新模型，两人做出了同一个网页"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>以前想让 AI 做个好看点的前端，得去找各种设计相关的 Skills，再来回调提示词。要不然做出来的网站，一看就知道是 AI 做的，有时候连哪个模型做的都很容易识别出来。</p>
+<p>前段时间让 Claude 重构前端 UI，我没用任何 Skill，就说了一句让它重构。做出来的界面已经相当不错了，按我自己的标准，能打 80 分。一个从来没研究过这些 Skills 的人，今天第一次打开 Claude，说不定也能拿到这 80 分。</p>
+<p>我花了这么多时间学 AI，到底是在补自己的短板，还是在补 AI 的短板？</p>
+<p>当然了，回到半年前，那些 Skills 我大概还是会装。该做的工作总归今天是要做完的，没可能等大模型厂商的下个版本。假如我今天花两个小时研究出一个技巧，明天就能省掉一天的工作，哪怕下个月模型一升级，这个技巧彻底用不上了，那这个时间也是值得的。</p>
+<p>后来我想了想，我以前其实很少区分这两件事。</p>
+<ul>
+<li>一是为了把今天的工作做好，花几个小时研究一下工具怎么用。</li>
+<li>二是把它当成未来几年值得持续投入的专业能力。</li>
+</ul>
+<p>前者可能非常划算，后者就未必了。</p>
+<h2 id="我引以为傲的能力有多少只是暂时的信息差">我引以为傲的能力，有多少只是暂时的信息差？</h2>
+<p>接着第二个问题，问的是那些我曾经引以为傲的能力：</p>
+<blockquote>
+<p>我现在引以为傲的能力之中，有哪些只是暂时利用 AI 还不成熟的信息差？</p>
+</blockquote>
+<p>ChatGPT 先说明，它没法知道我心里最得意的是哪几样本事，只能根据我反复聊到的东西推断出了四条：</p>
+<ol>
+<li>比别人更早发现、更快上手新的 AI 工具</li>
+<li>用复杂的工作流弥补 AI 的不足</li>
+<li>快速做出看起来很专业的交付物</li>
+<li>掌握很多不同技术领域的知识</li>
+</ol>
+<p>第一条是比别人更早发现、更快上手新的 AI 工具。</p>
+<p>这件事，今天确实能带来优势，但 ChatGPT 说它有个致命的弱点，这种优势需要不断重新获取。如果连续三个月不关注行业动态，之前积累的优势可能就会明显缩水。反过来，真正有复利的能力，就算休息三个月，过去十年攒下的东西照样用得上。</p>
+<p>第二条是用复杂的工作流去弥补 AI 的不足。</p>
+<p>这一条 ChatGPT 没有全盘否定，它觉得一部分是真本事，一部分只是暂时的技术红利。拆开来看，也就是三类：</p>
+<ul>
+<li>容易贬值：反复试验提示词的措辞，让某个特定版本的模型听话。</li>
+<li>部分贬值：通过固定流程约束模型的执行步骤，或者让多个 Agent 交叉审核、减少遗漏。</li>
+<li>长期有效：理解故障如何传播，保证系统状态一致，设计独立的验收机制，判断哪些权限绝不能交给模型。</li>
+</ul>
+<p>再往下是能很快做出专业、完整、漂亮的交付物。</p>
+<p>这一年我用 AI 做过不少东西，研究报告、可视化页面、可交互的原理演示等等。ChatGPT 觉得这可能是我最容易高估的一项能力，看起来像一次完整的专业交付，和真正完成一次专业交付之间，可能还差得很远。做得再漂亮，也替代不了真实用户的验证。</p>
+<p>最后一条是懂的技术领域多。</p>
+<p>我跟它聊过的东西确实很杂，从 Linux、Kubernetes，到大模型推理、AI 编程、Agent 架构和安全，什么都聊过。不过以后一个好用的 Agent，随时都能给普通人讲清楚这些领域的知识，知识面广的优势会越来越小。真正有价值的，是那些自己亲自下手负责、处理过真实故障、做过艰难取舍的领域。</p>
+<p>读过一百份事故复盘，和亲自负责过一次重大事故，拥有的是两种不同的判断力。</p>
+<p>ChatGPT 还给了一个判断标准，让我以后经常问问自己：</p>
+<blockquote>
+<p>假设下个月模型能力提升十倍，我正在研究的问题还存在吗？</p>
+</blockquote>
+<p>所以 AI 进步得越快，越得分清楚，哪些事值得投入几周甚至几个月，哪些事应该放一放，等新模型出来很可能就解决了。比如，如果要花一个月学前端设计，那绝不能只是达到 80 分的水平，而是应该能看出 AI 做的界面到底差在哪儿，知道怎么从 80 分提高到 95 分。</p>
+<h2 id="遇到不擅长的事我习惯先搭个系统">遇到不擅长的事，我习惯先搭个系统</h2>
+<p>另一个发现，是 ChatGPT 看完我这一年的提问之后发现的。</p>
+<p>它说我有十几年的基础设施经验，有 Kubernetes、Linux、大模型、Agent 的积累，可这一年还是花了大量注意力站在 AI 行业消费者的视角，问了很多这类问题：现在谁最强？哪个工具最好？哪个产品最近火了？大家怎么评价？还有没有更好的开源替代？</p>
+<p>但以我过去十几年做基础设施的经历，其实还有另一类问题更值得花时间。比如我在实际使用中发现了哪些别人没注意到的问题？有没有数据能推翻一个流行的结论？哪些方法是我亲自验证过的？</p>
+<p>后面这类问题，光靠查资料、跟 AI 聊天是学不出来的，得有自己的数据，还得去接触真实的用户。</p>
+<p>而 ChatGPT 最希望我认真检查的一条判断，正好跟这件事有关：</p>
+<blockquote>
+<p>你可能习惯把自己不擅长的问题，转化为一个自己擅长的工程问题。</p>
+</blockquote>
+<p>比如说验证一个产品好不好用，最后演变成了去制作一个产品原型；创建几个 demo 视频，最后变成了创建一个 AI 视频工作流。</p>
+<p>仔细想想，这个倒是非常贴切，我的很多 Skills 都是这么来的。</p>
+<p>做了这么多年工程，我习惯了遇到问题先去研究解决方案。现在有了 AI，做调研就更方便了。</p>
+<p>结果，原本花十分钟找个人聊聊就能弄明白的事，我可以兴致勃勃地研究好几个小时。至于找那个人聊聊，倒让我排到了最后。</p>
+<p>这大概是这次盘点里，最让我意外的一个发现。</p>
+<p><img
+  src="/images/2026-12-23-chatgpt-year-end-self-review-01-user-conversation.png"
+  alt="工程师还在白板上画流程图，等着跟他聊产品的人面前摆着两杯咖啡，对面的椅子却空着"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>想检查一下自己是不是也这样，可以算一算两笔时间，一笔是调研和搭系统，另一笔是真正用起来、拿给用户去试。如果前一笔远远多过后一笔，那就得小心了，系统搭得再扎实，最该做的那一步可能还没开始。</p>
+<h2 id="年终盘点提示词">年终盘点提示词</h2>
+<p>说了这么多提示词容易过时，最后我还是要分享一下这条提示词。我用的是即刻上 @Garin 加加林 分享的版本，开头一句是我加的。X 上还有更早的几个版本，原帖链接都放在了文末。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-txt" data-lang="txt"><span class="line"><span class="cl">根据我们过去一年的聊天记录，回答我下面几个问题：
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">第一，我目前正在投入大量时间学习的东西，哪些会在未来三年迅速贬值？
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">第二，我现在引以为傲的能力之中，有哪些只是暂时利用 AI 还不成熟的信息差？
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">第三，结合我的工作内容，如果明天公司决定用 AI 大幅度削减人力，我有哪些理由值得被留下？
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">第四，我目前掌握的哪些能力会随着 AI 越来越强大，反而变得更加值钱？
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">第五，如果未来三年我只能选择三项能力进行深度积累，你会建议我选择什么，又会劝我立刻停止学习什么？
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">最后，假设你用我的年龄、学历、职业经历和现有资源，你会如何重新安排我的 2027 年？
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">不要安慰我，不要迎合我。每一个关于我的判断都要引用过去的具体聊天记录作为依据，区分事实和预测。如果证据不足，不足的地方直接告诉我。
+</span></span></code></pre></div><h2 id="写在最后">写在最后</h2>
+<p>我觉得这条提示词最有用的地方，是让 AI 把过去聊过的具体事情列出来。平时这些问题散落在不同的对话里，自己很难注意到。放在一起之后，有些反复出现的习惯就很明显了。</p>
+<p>当然，它能看到的聊天记录并不完整。问了十次某个问题，也不代表我在这件事上花的时间最多。它给出的判断，还是得结合自己的实际情况去验证。看完它的回答，最好再找身边的同事或朋友聊一聊，听听他们是怎么看的。</p>
+<p>如果你也试了，它帮你找出了哪些短板？欢迎在评论区跟我交流。</p>
+<p>参考链接：</p>
+<ul>
+<li>即刻上 @Garin 加加林 分享的六问，本文用的是这一版：<a href="https://m.okjike.com/originalPosts/6b27e89a2dab6db965c245eb">https://m.okjike.com/originalPosts/6b27e89a2dab6db965c245eb</a></li>
+<li>X 上 @露娜 12 月 13 日分享的个人复盘提示词：<a href="https://x.com/lunaL12U21N14A1/status/2132131948612956176">https://x.com/lunaL12U21N14A1/status/2132131948612956176</a></li>
+<li>X 上 @夏木 GROW 12 月 20 日分享的职业盘点提示词：<a href="https://x.com/Tanghulu188/status/2134500539190644865">https://x.com/Tanghulu188/status/2134500539190644865</a></li>
+</ul>
+]]></content:encoded><dc:extent>7 min read</dc:extent></item><item><title>对 Claude Code 和 Codex 越客气，它越敷衍：土豆姐的“妄想式提示词”全解析</title><link>https://feisky.xyz/posts/2026-12-08-delusional-prompting/</link><pubDate>Tue, 08 Dec 2026 10:00:00 +0800</pubDate><dc:creator>Pengfei Ni</dc:creator><category>AI 编程</category><category>Claude Code</category><category>Codex</category><category>提示词</category><category>Agent 工程</category><guid>https://feisky.xyz/posts/2026-12-08-delusional-prompting/</guid><description>&lt;p&gt;之前我在&lt;a href="https://mp.weixin.qq.com/s/9mExWcQPlkxHsmt8JlzI8g"&gt;《烧了 20 亿 token 总结的 Codex 使用指南》&lt;/a&gt;里写过一个结论：没有验证的 Goal，其实只是愿望。&lt;/p&gt;&#10;&lt;p&gt;不过最近用 Claude Code 和 Codex 跑重活的时候，我越来越觉得还有另一半问题被忽略了。哪怕你的仓库里已经配了测试和验证，如果你提需求的时候还是太客气、太保守，比如“帮我优化一下这段性能”“顺手整理下冗余代码”“给这个 bug 补个测试”，模型往往就会顺着你的客气去敷衍交差。改两个局部变量、抽一个无关痛痒的小函数，然后告诉你改好了。&lt;/p&gt;</description><content:encoded><![CDATA[<p>之前我在<a href="https://mp.weixin.qq.com/s/9mExWcQPlkxHsmt8JlzI8g">《烧了 20 亿 token 总结的 Codex 使用指南》</a>里写过一个结论：没有验证的 Goal，其实只是愿望。</p>
 <p>不过最近用 Claude Code 和 Codex 跑重活的时候，我越来越觉得还有另一半问题被忽略了。哪怕你的仓库里已经配了测试和验证，如果你提需求的时候还是太客气、太保守，比如“帮我优化一下这段性能”“顺手整理下冗余代码”“给这个 bug 补个测试”，模型往往就会顺着你的客气去敷衍交差。改两个局部变量、抽一个无关痛痒的小函数，然后告诉你改好了。</p>
 <p>怎么破这个局？前几天 Grok Bot 的工程负责人 Lauren Tan（圈里常叫土豆姐，X 账号 @poteto）在 X 上发了一个将近 500 万浏览的爆款帖子，核心观点只有一句话：你的提示词应该带点妄想（your prompts should feel a little delusional）。</p>
 <p>先把最核心的改写对照表放在前面，方便你直接对照使用：</p>

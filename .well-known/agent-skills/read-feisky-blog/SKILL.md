@@ -5,7 +5,7 @@ description: Find, read and cite articles on https://feisky.xyz/ (Feisky / 倪�
 
 # 检索和阅读 Feisky 博客
 
-Feisky（https://feisky.xyz/）是倪朋飞的中文技术博客，目前共 244 篇文章，主题集中在 AI Agent、AI 编程（Claude Code / Codex）、AI Infra、Kubernetes、云原生与 eBPF。
+Feisky（https://feisky.xyz/）是倪朋飞的中文技术博客，目前共 248 篇文章，主题集中在 AI Agent、AI 编程（Claude Code / Codex）、AI Infra、Kubernetes、云原生与 eBPF。
 全站是静态页面，读取不需要登录或 API Key。
 
 ## 入口

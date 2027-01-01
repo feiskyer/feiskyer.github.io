@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Agent Skills | Feisky</title><link>https://feisky.xyz/tags/agent-skills/</link><description>Feisky（倪朋飞）的技术博客。Kubernetes 项目维护者、极客时间专栏作者，专注 AI Agent、AI 编程（Claude Code / Codex）与 AI Infra 的工程实践：先动手跑通，再写清楚。</description><generator>Hugo 0.174.0</generator><language>zh-CN</language><managingEditor>Pengfei Ni</managingEditor><webMaster>Pengfei Ni</webMaster><lastBuildDate>Fri, 01 Jan 2027 11:36:45 +0000</lastBuildDate><atom:link href="https://feisky.xyz/tags/agent-skills/index.xml" rel="self" type="application/rss+xml"/><item><title>我让 ChatGPT 做了一次年终盘点，它发现了我自己没意识到的短板</title><link>https://feisky.xyz/posts/2026-12-23-chatgpt-year-end-self-review/</link><pubDate>Wed, 23 Dec 2026 10:00:00 +0800</pubDate><dc:creator>Pengfei Ni</dc:creator><category>ChatGPT</category><category>Agent Skills</category><category>提示词</category><category>年终盘点</category><guid>https://feisky.xyz/posts/2026-12-23-chatgpt-year-end-self-review/</guid><description>&lt;p&gt;前两天，我把自己每天都在使用的 &lt;a href="https://feisky.xyz/posts/2026-12-21-claude-code-codex-skills-keep-list/"&gt;Codex Skills&lt;/a&gt; 盘点了一遍，发现很多 Skills 都没用了，更没必要默认加载，白白浪费宝贵的上下文空间。&lt;/p&gt;&#10;&lt;p&gt;随后，又让 ChatGPT 把我自己过去一年的工作和学习也盘点了一下，结果发现了很多我没意识到的问题。&lt;/p&gt;</description><content:encoded><![CDATA[<p>前两天，我把自己每天都在使用的 <a href="/posts/2026-12-21-claude-code-codex-skills-keep-list/">Codex Skills</a> 盘点了一遍，发现很多 Skills 都没用了，更没必要默认加载，白白浪费宝贵的上下文空间。</p>
+<p>随后，又让 ChatGPT 把我自己过去一年的工作和学习也盘点了一下，结果发现了很多我没意识到的问题。</p>
+<p>我用的是前几天在即刻上看到的 @Garin 加加林 分享的一条提示词，让 ChatGPT 结合我们过去一年的聊天记录，帮我做一次职业能力盘点。</p>
+<p>一共六个问题，完整的提示词放在了文末。</p>
+<p>其中第一个问题，就让我想了很久。</p>
+<blockquote>
+<p>我目前正在投入大量时间学习的东西，哪些会在未来三年迅速贬值？</p>
+</blockquote>
+<p>ChatGPT 列出来的几项可能迅速贬值的能力，居然就是我最眼熟的事情：追新模型的用法、研究 AI 工具的使用技巧、琢磨提示词怎么写效果最好、打磨 Skills 让流程更稳定等等。对于提示词，前段时间我还专门写过一篇<a href="/posts/2026-12-08-delusional-prompting/">妄想式提示词</a>，整理了几套方便复用的模板。</p>
+<p>不过，跟它继续聊下去之后，我发现自己还有一个更大的问题。这个问题以前我还真没意识到。</p>
+<h2 id="最近很火的大睡理论我还真碰上过">最近很火的大睡理论，我还真碰上过</h2>
+<p>最近 AI 圈有个挺有意思的说法，叫“大睡理论”。也就是说，同一个问题，你调了一个月的提示词，写了好几个 Skill，终于搞定了。另一个人睡了一个月，起来正好赶上新模型发布，一句话也搞定了。</p>
+<p><img
+  src="/images/2026-12-23-chatgpt-year-end-self-review-00-big-sleep.png"
+  alt="一个人调了一个月提示词，另一个人刚睡醒就赶上新模型，两人做出了同一个网页"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>以前想让 AI 做个好看点的前端，得去找各种设计相关的 Skills，再来回调提示词。要不然做出来的网站，一看就知道是 AI 做的，有时候连哪个模型做的都很容易识别出来。</p>
+<p>前段时间让 Claude 重构前端 UI，我没用任何 Skill，就说了一句让它重构。做出来的界面已经相当不错了，按我自己的标准，能打 80 分。一个从来没研究过这些 Skills 的人，今天第一次打开 Claude，说不定也能拿到这 80 分。</p>
+<p>我花了这么多时间学 AI，到底是在补自己的短板，还是在补 AI 的短板？</p>
+<p>当然了，回到半年前，那些 Skills 我大概还是会装。该做的工作总归今天是要做完的，没可能等大模型厂商的下个版本。假如我今天花两个小时研究出一个技巧，明天就能省掉一天的工作，哪怕下个月模型一升级，这个技巧彻底用不上了，那这个时间也是值得的。</p>
+<p>后来我想了想，我以前其实很少区分这两件事。</p>
+<ul>
+<li>一是为了把今天的工作做好，花几个小时研究一下工具怎么用。</li>
+<li>二是把它当成未来几年值得持续投入的专业能力。</li>
+</ul>
+<p>前者可能非常划算，后者就未必了。</p>
+<h2 id="我引以为傲的能力有多少只是暂时的信息差">我引以为傲的能力，有多少只是暂时的信息差？</h2>
+<p>接着第二个问题，问的是那些我曾经引以为傲的能力：</p>
+<blockquote>
+<p>我现在引以为傲的能力之中，有哪些只是暂时利用 AI 还不成熟的信息差？</p>
+</blockquote>
+<p>ChatGPT 先说明，它没法知道我心里最得意的是哪几样本事，只能根据我反复聊到的东西推断出了四条：</p>
+<ol>
+<li>比别人更早发现、更快上手新的 AI 工具</li>
+<li>用复杂的工作流弥补 AI 的不足</li>
+<li>快速做出看起来很专业的交付物</li>
+<li>掌握很多不同技术领域的知识</li>
+</ol>
+<p>第一条是比别人更早发现、更快上手新的 AI 工具。</p>
+<p>这件事，今天确实能带来优势，但 ChatGPT 说它有个致命的弱点，这种优势需要不断重新获取。如果连续三个月不关注行业动态，之前积累的优势可能就会明显缩水。反过来，真正有复利的能力，就算休息三个月，过去十年攒下的东西照样用得上。</p>
+<p>第二条是用复杂的工作流去弥补 AI 的不足。</p>
+<p>这一条 ChatGPT 没有全盘否定，它觉得一部分是真本事，一部分只是暂时的技术红利。拆开来看，也就是三类：</p>
+<ul>
+<li>容易贬值：反复试验提示词的措辞，让某个特定版本的模型听话。</li>
+<li>部分贬值：通过固定流程约束模型的执行步骤，或者让多个 Agent 交叉审核、减少遗漏。</li>
+<li>长期有效：理解故障如何传播，保证系统状态一致，设计独立的验收机制，判断哪些权限绝不能交给模型。</li>
+</ul>
+<p>再往下是能很快做出专业、完整、漂亮的交付物。</p>
+<p>这一年我用 AI 做过不少东西，研究报告、可视化页面、可交互的原理演示等等。ChatGPT 觉得这可能是我最容易高估的一项能力，看起来像一次完整的专业交付，和真正完成一次专业交付之间，可能还差得很远。做得再漂亮，也替代不了真实用户的验证。</p>
+<p>最后一条是懂的技术领域多。</p>
+<p>我跟它聊过的东西确实很杂，从 Linux、Kubernetes，到大模型推理、AI 编程、Agent 架构和安全，什么都聊过。不过以后一个好用的 Agent，随时都能给普通人讲清楚这些领域的知识，知识面广的优势会越来越小。真正有价值的，是那些自己亲自下手负责、处理过真实故障、做过艰难取舍的领域。</p>
+<p>读过一百份事故复盘，和亲自负责过一次重大事故，拥有的是两种不同的判断力。</p>
+<p>ChatGPT 还给了一个判断标准，让我以后经常问问自己：</p>
+<blockquote>
+<p>假设下个月模型能力提升十倍，我正在研究的问题还存在吗？</p>
+</blockquote>
+<p>所以 AI 进步得越快，越得分清楚，哪些事值得投入几周甚至几个月，哪些事应该放一放，等新模型出来很可能就解决了。比如，如果要花一个月学前端设计，那绝不能只是达到 80 分的水平，而是应该能看出 AI 做的界面到底差在哪儿，知道怎么从 80 分提高到 95 分。</p>
+<h2 id="遇到不擅长的事我习惯先搭个系统">遇到不擅长的事，我习惯先搭个系统</h2>
+<p>另一个发现，是 ChatGPT 看完我这一年的提问之后发现的。</p>
+<p>它说我有十几年的基础设施经验，有 Kubernetes、Linux、大模型、Agent 的积累，可这一年还是花了大量注意力站在 AI 行业消费者的视角，问了很多这类问题：现在谁最强？哪个工具最好？哪个产品最近火了？大家怎么评价？还有没有更好的开源替代？</p>
+<p>但以我过去十几年做基础设施的经历，其实还有另一类问题更值得花时间。比如我在实际使用中发现了哪些别人没注意到的问题？有没有数据能推翻一个流行的结论？哪些方法是我亲自验证过的？</p>
+<p>后面这类问题，光靠查资料、跟 AI 聊天是学不出来的，得有自己的数据，还得去接触真实的用户。</p>
+<p>而 ChatGPT 最希望我认真检查的一条判断，正好跟这件事有关：</p>
+<blockquote>
+<p>你可能习惯把自己不擅长的问题，转化为一个自己擅长的工程问题。</p>
+</blockquote>
+<p>比如说验证一个产品好不好用，最后演变成了去制作一个产品原型；创建几个 demo 视频，最后变成了创建一个 AI 视频工作流。</p>
+<p>仔细想想，这个倒是非常贴切，我的很多 Skills 都是这么来的。</p>
+<p>做了这么多年工程，我习惯了遇到问题先去研究解决方案。现在有了 AI，做调研就更方便了。</p>
+<p>结果，原本花十分钟找个人聊聊就能弄明白的事，我可以兴致勃勃地研究好几个小时。至于找那个人聊聊，倒让我排到了最后。</p>
+<p>这大概是这次盘点里，最让我意外的一个发现。</p>
+<p><img
+  src="/images/2026-12-23-chatgpt-year-end-self-review-01-user-conversation.png"
+  alt="工程师还在白板上画流程图，等着跟他聊产品的人面前摆着两杯咖啡，对面的椅子却空着"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>想检查一下自己是不是也这样，可以算一算两笔时间，一笔是调研和搭系统，另一笔是真正用起来、拿给用户去试。如果前一笔远远多过后一笔，那就得小心了，系统搭得再扎实，最该做的那一步可能还没开始。</p>
+<h2 id="年终盘点提示词">年终盘点提示词</h2>
+<p>说了这么多提示词容易过时，最后我还是要分享一下这条提示词。我用的是即刻上 @Garin 加加林 分享的版本，开头一句是我加的。X 上还有更早的几个版本，原帖链接都放在了文末。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-txt" data-lang="txt"><span class="line"><span class="cl">根据我们过去一年的聊天记录，回答我下面几个问题：
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">第一，我目前正在投入大量时间学习的东西，哪些会在未来三年迅速贬值？
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">第二，我现在引以为傲的能力之中，有哪些只是暂时利用 AI 还不成熟的信息差？
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">第三，结合我的工作内容，如果明天公司决定用 AI 大幅度削减人力，我有哪些理由值得被留下？
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">第四，我目前掌握的哪些能力会随着 AI 越来越强大，反而变得更加值钱？
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">第五，如果未来三年我只能选择三项能力进行深度积累，你会建议我选择什么，又会劝我立刻停止学习什么？
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">最后，假设你用我的年龄、学历、职业经历和现有资源，你会如何重新安排我的 2027 年？
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">不要安慰我，不要迎合我。每一个关于我的判断都要引用过去的具体聊天记录作为依据，区分事实和预测。如果证据不足，不足的地方直接告诉我。
+</span></span></code></pre></div><h2 id="写在最后">写在最后</h2>
+<p>我觉得这条提示词最有用的地方，是让 AI 把过去聊过的具体事情列出来。平时这些问题散落在不同的对话里，自己很难注意到。放在一起之后，有些反复出现的习惯就很明显了。</p>
+<p>当然，它能看到的聊天记录并不完整。问了十次某个问题，也不代表我在这件事上花的时间最多。它给出的判断，还是得结合自己的实际情况去验证。看完它的回答，最好再找身边的同事或朋友聊一聊，听听他们是怎么看的。</p>
+<p>如果你也试了，它帮你找出了哪些短板？欢迎在评论区跟我交流。</p>
+<p>参考链接：</p>
+<ul>
+<li>即刻上 @Garin 加加林 分享的六问，本文用的是这一版：<a href="https://m.okjike.com/originalPosts/6b27e89a2dab6db965c245eb">https://m.okjike.com/originalPosts/6b27e89a2dab6db965c245eb</a></li>
+<li>X 上 @露娜 12 月 13 日分享的个人复盘提示词：<a href="https://x.com/lunaL12U21N14A1/status/2132131948612956176">https://x.com/lunaL12U21N14A1/status/2132131948612956176</a></li>
+<li>X 上 @夏木 GROW 12 月 20 日分享的职业盘点提示词：<a href="https://x.com/Tanghulu188/status/2134500539190644865">https://x.com/Tanghulu188/status/2134500539190644865</a></li>
+</ul>
+]]></content:encoded><dc:extent>7 min read</dc:extent></item><item><title>Codex Skill 年终盘点：模型这么强了，哪些还值得装？</title><link>https://feisky.xyz/posts/2026-12-21-claude-code-codex-skills-keep-list/</link><pubDate>Mon, 21 Dec 2026 10:00:00 +0800</pubDate><dc:creator>Pengfei Ni</dc:creator><category>Codex</category><category>Agent Skills</category><category>AI 编程</category><category>效率工具</category><guid>https://feisky.xyz/posts/2026-12-21-claude-code-codex-skills-keep-list/</guid><description>&lt;p&gt;又到一年年底了，按照惯例是时候做个年终盘点了，就从日常用的 Codex 开始吧。模型没得说，GPT-6.3-Astra 相比 GPT-6.2 是质的提升，建议所有用 OpenAI 模型的人都升级到 GPT-6.3-Astra。值得一提的是 Skills。&lt;/p&gt;</description><content:encoded><![CDATA[<p>又到一年年底了，按照惯例是时候做个年终盘点了，就从日常用的 Codex 开始吧。模型没得说，GPT-6.3-Astra 相比 GPT-6.2 是质的提升，建议所有用 OpenAI 模型的人都升级到 GPT-6.3-Astra。值得一提的是 Skills。</p>
+<p>三月份的时候，我分享过<a href="/posts/2026-03-12-%E5%8D%81%E4%B8%AA%E9%A1%B6%E7%BA%A7claude-code-skills/">《十个顶级 Claude Code Skills，装上就不想卸》</a>，那时候模型还不够强大，无论是 Claude 模型还是 GPT 模型，都需要额外的规则去指导模型完成日常任务。</p>
+<p>九个月过去了，再去看日常最常用的 Skills，当初推荐的这些，现在居然一个都不在我的日常工作流中了。</p>
+<p>我扫描了一下开发机上的 Skills 目录和收藏的第三方 Skills 库，一共 3800 多个 <code>SKILL.md</code>，同名的就有 199 个。虽然数量看着多，但其实我配置给 Codex 自动加载、每天都在用的只有这 7 个：</p>
+<ul>
+<li><code>grill-me</code>：任务开始前跟 AI 讨论清楚需求和边界；</li>
+<li><code>claude-skill</code>：必要时调用 Claude Code 独立审核，主要是用在文档上；</li>
+<li><code>handoff</code>：碰到额度上限或换会话前，先写一份交接单；</li>
+<li><code>github-review-pr</code>：GitHub PR 审核，跑在每个 PR 上；</li>
+<li><code>deep-research</code>：日常调研，生成带出处的报告；</li>
+<li><code>nanobanana-skill</code>：图片生成和编辑；</li>
+<li><code>skill-router</code>：其他的 Skills 都挪出 Codex 配置，需要的时候再去加载。</li>
+</ul>
+<p>前几个都在我的公开仓库 <code>feiskyer/codex-settings</code> 里，用 Codex 自带的插件命令就能装：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">codex plugin marketplace add feiskyer/codex-settings
+</span></span><span class="line"><span class="cl">codex plugin add codex-settings@codex-settings
+</span></span></code></pre></div><p>今天的文章，我想展开讲一讲，当初的那些 Skills 为啥被移出了日常清单。</p>
+<h2 id="流程型-skills把小任务也拖进了整套流程">流程型 Skills，把小任务也拖进了整套流程</h2>
+<p>三月那篇推荐的 Skills 虽然说是 Claude Code 的，其实我也全部配置给了 Codex。</p>
+<p>这一年我装过的流程型 Skills 也不少，比如 <code>Superpowers</code>、<code>mattpocock/skills</code>、<code>Planning with Files</code> 和 <code>Ralph Loop</code>，它们都是把头脑风暴、拆任务、先写测试、逐轮检查这些步骤固定下来，让模型照着一步步走。模型自己规划长任务、检查结果还不太稳的时候，有这套流程兜底，确实能避免不少返工问题。</p>
+<p>五月份 Codex 上线 <code>/goal</code> 之后，我先把 Claude Code 上的 Ralph loop 卸了，详细过程写在了<a href="/posts/2026-05-08-codex-goal/">《Codex /goal 上线后，我把 Ralph loop 卸了》</a>里。</p>
+<p>到了九月份，我把日常工作从 Claude Code 整体迁到了 Codex。踩到的一个坑是，给 Claude Code 写的 Skills 直接挪到 GPT-6 上会过度约束模型的能力，质量掉得很夸张，这段经历我也写在了<a href="/posts/2026-09-22-gpt6-astra-skills-prompts/">《从 Claude 全面迁到 GPT-6 + Codex，踩完坑之后的经验分享》</a>里。</p>
+<p>后来模型越来越强，问题就反过来了。很多任务几步就能改完，根本不需要完整走一遍流程，可只要这些 Skills 还装着，任务就会被拉进它们内置的那一整套步骤里，执行慢了很多不说，还白白浪费掉不少 Token。</p>
+<p>问题出在哪？看一眼 <code>Superpowers</code> 的 Skill 描述就知道了。它的头脑风暴 Skill 里写的规则是：只要是有创造性的活，动手之前都必须先用它，所以加功能、改逻辑都算在内。</p>
+<p>入口的 <code>using-superpowers</code> 更进一步，只要有 1% 的可能用得上，就必须先调用 Skill，哪怕模型只是想先问你一个问题。</p>
+<p><img
+  src="/images/2026-12-21-claude-code-codex-skills-keep-01-small-task-full-flow.png"
+  alt="装着 Superpowers，改个小功能也要先走完整套流程"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>这些规则本来是写给上一代模型的，为的是防止它跳步骤。可放到现在的模型上，就等于每改一个小功能，都要先开一轮头脑风暴。</p>
+<p>碰到这个问题的也不只是我。RELAI 拿 6 个高星的通用编程 Skills，在 15 个真实的修 Bug 任务上一共跑了 1,260 次，<code>superpowers</code> 和 <code>mattpocock/skills</code> 都在里面。</p>
+<p>其中 Codex 配 GPT-6.3-Astra 这一组，正好是我现在日常用的组合。不装 Skills 的时候，45 次里有 20 次能达到可合并的标准；装上 <code>superpowers</code> 之后是 18 次，装上 <code>mattpocock/skills</code> 是 19 次，反而都变少了。</p>
+<p>而且这 6 个 Skills 全都让单次运行变贵了，涨幅从 6% 到 138% 不等。</p>
+<p>他们给的解释是，这些 Skills 教的都是复现问题、先写测试、再做验证这类通用流程，现在的模型本来就会。加上去只会多出轮次和账单，每个仓库自己的规矩和工具，通用 Skills 反倒补不上。</p>
+<p>Anthropic 前不久的工程博客也是差不多的意思，模型变强之后，要把旧的规则和流程拿掉。他们自家的 Claude Code 就为 Opus 5 和 Fable 5 删掉了八成以上的系统提示词，同时评测还不掉分。</p>
+<p>至于哪些 Skills 值得留下来，可以参考 Uber 的做法。他们内部的 Skills 市场一年涨到了 5,000 多个，团队拿真实的请求做了开关盲评。</p>
+<p>跑数仓查询的那个 Skill，开着的时候有 87% 的回答胜出，关掉之后工具报错是开着时的 6 倍；而代码搜索和找工具这两类 Skills，胜率只有 49% 和 48% ，Uber 的结论是这些事模型自己已经会了。</p>
+<p><img
+  src="/images/2026-12-21-claude-code-codex-skills-keep-02-uber-skill-ablation.png"
+  alt="Uber 开关盲评：跑数仓查询的 Skill 有用，代码搜索和工具发现模型已经会了"
+  loading="lazy"
+  decoding="async"
+/></p>
+<p>效果最好的那些，都是能够提供模型自己不会的能力的，比如内部文档、跑数仓查询的通道等等，之前那些通用流程都可以清理掉了。</p>
+<h2 id="codex-是怎么查找和加载-skills-的">Codex 是怎么查找和加载 Skills 的</h2>
+<p>Codex 会从这几个地方查找 Skills：用户目录下的 <code>~/.agents/skills/</code>，从当前目录一直往上到仓库根目录的每一个 <code>.agents/skills/</code>，再加上自带的 <code>skill-creator</code> 这类系统 Skills。要是有同名的 Skills，Codex 不会合并它们。</p>
+<p>除了放在目录里，Skills 还会跟着插件一起装进来。一个插件通常会打包好几个 Skills，装上之后默认全部可用，像我自己的 <code>codex-settings</code> 就是整包装的，里面的 Skills 都开着。</p>
+<p>还有一个很容易被忽略的地方，<code>~/.agents/skills/</code> 并不是 Codex 独占的，Cursor、Gemini CLI、OpenCode 等几十个 Agent 也把它当成全局的 Skills 目录，别的工具也会往里面装 Skills。</p>
+<p>所以如果你只想在 Codex 里停用某个 Skill，别直接去挪文件，不然别的工具也跟着用不了。</p>
+<p>每次开新会话，Codex 都会先把能用的 Skills 列成一张清单放进上下文，模型再根据这张清单，决定要不要去读某个 <code>SKILL.md</code> 的全文。</p>
+<p>从 0.176.0 开始，这张清单默认只带名字和位置，不再带描述了。这样的好处是，会话开始的提示词能短很多，免得无关的描述引起误触发。</p>
+<p>这张清单的长度也有上限，默认最多占上下文窗口的 2% ，超出之后会丢掉一部分 Skills，而且只给一条警告。换句话说，装得越多，就越可能有 Skills 连清单都进不去。</p>
+<p><img
+  src="/images/2026-12-21-claude-code-codex-skills-keep-03-codex-skill-list.png"
+  alt="Codex 开新会话时只放一张 Skills 清单，超出上限的会被丢掉"
+  loading="lazy"
+  decoding="async"
+/></p>
+<h2 id="低频使用的-skills-怎么办">低频使用的 Skills 怎么办</h2>
+<p>当然了，除了这 7 个 Skills 之外，其他的 Skills 并不是完全用不到了，只是它们的使用频率大大降低了。</p>
+<p>对于那些不常用、又怕它乱触发的 Skills，Codex 实际上提供了两个开关：</p>
+<p>第一个开关是只允许手动调用。在 Skill 的目录里放一个 <code>agents/openai.yaml</code>，加上下面这一段：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">policy</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">allow_implicit_invocation</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
+</span></span></span></code></pre></div><p>这样 Codex 平时不会自动调它，只有你手动敲 <code>$</code> 加上 Skill 名字，或者从 <code>/skills</code> 里选中时才会执行。</p>
+<p>第二个开关是不动文件，只对 Codex 停用。在 <code>~/.codex/config.toml</code> 里加上下面这一段配置：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[[</span><span class="nx">skills</span><span class="p">.</span><span class="nx">config</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">name</span> <span class="p">=</span> <span class="s2">&#34;brainstorming&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">enabled</span> <span class="p">=</span> <span class="kc">false</span>
+</span></span></code></pre></div><p>按 <code>name</code> 停用会把同名的所有 Skills 一起停掉；只想停其中一份，就把 <code>name</code> 换成 <code>path</code>，填上对应 <code>SKILL.md</code> 的绝对路径。</p>
+<p>Skills 放在哪里，也建议按使用频率分开。所有项目都用的放 <code>~/.agents/skills/</code>；只在某个仓库里用的，就放进这个仓库的 <code>.agents/skills/</code>，跟着 Git 仓库一起走。</p>
+<p>比如我在<a href="/posts/2026-11-30-agent-e2e-verification/">《推荐做 AI 编程的时候配齐这套验收机制》</a>里给的 <code>e2e-verify</code> 模板，每个项目的实际验证步骤都不一样，放到全局很容易出错。</p>
+<p>对于我来说，我用的是第三种方法，把不常用 Skills 都放在另一个 <code>~/skill-library/</code> 目录中，同时配置一个 <code>skill-router</code> Skill。<code>skill-router</code> 手动触发，内容也很简单，就是到 <code>~/skill-library/</code> 目录找用户想要使用的 Skill 然后加载执行。</p>
+<h2 id="这-7-个-skills我平时是怎么用的">这 7 个 Skills，我平时是怎么用的</h2>
+<h3 id="1-grill-me开工前把需求和边界聊清楚">1. grill-me：开工前把需求和边界聊清楚</h3>
+<p>现在模型写代码已经很快了，大部分返工是因为动手前边界没说清楚。<code>grill-me</code> 只能手动调用，敲 <code>$grill-me</code> 之后，能从代码里查到的事实它会自己去查，剩下的问题一次只问一个，每个问题还会附上推荐答案。</p>
+<p>三月那篇里我用得最多的，其实是 <code>Superpowers</code> 的头脑风暴。<code>grill-me</code> 管的是类似的场景，区别在于它不会每个任务都自己跳出来，需求本来就清楚的小改动，也就用不着开它了。</p>
+<h3 id="2-claude-skill调用-claude-code-独立审核">2. claude-skill：调用 Claude Code 独立审核</h3>
+<p>让同一个模型去审它自己刚写完的东西，很容易漏掉它本来就没想到的地方。</p>
+<p>所以写完重要的文档或代码，我会用 <code>claude-skill</code> 调用无头模式的 <code>claude -p</code>，让 Claude 独立再审一遍。权限按任务给最小的，纯审查就只给只读。</p>
+<h3 id="3-handoff换会话前先写交接单">3. handoff：换会话前先写交接单</h3>
+<p>Agent 干活的时候，要是改到一半碰到额度上限，或者想换个干净的新会话接着做，最费劲的就是把已经排除过的方案重新交代一遍。</p>
+<p>换会话前敲一下 <code>$handoff</code>，它会把目标、进展、卡住的地方和排除过的路，脱敏后写进临时目录里的一份交接文档，新会话读完就能接上。</p>
+<p>之前推荐的 <code>Planning with Files</code> 是把计划和进度一直写在文件里，而 <code>handoff</code> 只在换会话时写一次，平时不占用流程。</p>
+<h3 id="4-github-review-pr每个-pr-都跑一遍">4. github-review-pr：每个 PR 都跑一遍</h3>
+<p>以前让 AI 审 PR，它经常一口气给出二十条命名建议，真正会出事的问题反而可能会被漏掉。</p>
+<p>现在每个 PR 我都会跑一遍 <code>github-review-pr</code>。它只审 GitHub 上的 PR，不碰本地还没提交的改动；项目规范按目标分支的版本来读，防止 PR 连规则一起改了，给自己放行。</p>
+<p>扫出来的问题要同时满足置信度 75 以上、严重度 P0 或 P1，才会写进审查结果中。</p>
+<h3 id="5-deep-research日常调研生成带出处的报告">5. deep-research：日常调研，生成带出处的报告</h3>
+<p>平时要查一个新组件或新协议的坑，搜索结果的前两页大多是互相转抄的简介，真正有用的细节都藏在源码、Issue 和一线的讨论里。</p>
+<p><code>deep-research</code> 会先把问题拆成互不重叠的几块，交给几个 Codex 子任务分头去翻原始资料，最后再由主会话核对来源，汇总成一份带出处的报告。</p>
+<h3 id="6-nanobanana-skill图片生成和编辑">6. nanobanana-skill：图片生成和编辑</h3>
+<p>配图我用的是 <code>nanobanana-skill</code>，它调用 Gemini 的 Nano Banana 3 来生成或修改图片，抠透明背景、放大图片这些也都能做。</p>
+<p>不过架构图、流程图这类框图，我不交给它。图像模型画出来的字容易糊，后面也不好改，还是用 tldraw 或者代码来画更可靠。</p>
+<h3 id="7-skill-router其他-skills-用到时再加载">7. skill-router：其他 Skills 用到时再加载</h3>
+<p>最后一个是我本地的，没有公开，但其实很简单。</p>
+<p>我把不常用 Skills 都放在了 <code>~/skill-library/</code> 目录中，真正需要用的时候再手动调用 <code>skill-router</code> 去按照关键词查找并加载对应的 Skills 执行。</p>
+<p><img
+  src="/images/2026-12-21-claude-code-codex-skills-keep-04-daily-codex-skills.png"
+  alt="每天在用的 7 个 Codex Skills，其他的用 skill-router 按需加载"
+  loading="lazy"
+  decoding="async"
+/></p>
+<h2 id="写在最后">写在最后</h2>
+<p>说不定几个月之后，RSI（递归自我改进）实现闭环，新的模型能够自主完成的任务又强一大截，这些 Skills 也不需要了。</p>
+<p>其实到那时候，用不上的也不光是 Skills。模型能力肯定会慢慢超越我们当中的绝大多数，很多工作也就不需要人来做了。所以顺利的话，以后可能从每周工作五天变成每周工作两天；要是这一点实现不了，可能就会带来大规模的裁员。</p>
+<p>不过这些都是后话，眼下我建议每次升级模型之后，都把自动加载的 Skills 重新过一遍，用不上的直接停掉，不常用的改成手动调用。</p>
+<p>参考链接：</p>
+<ul>
+<li>Codex 官方 Skills 文档：<a href="https://developers.openai.com/codex/skills">https://developers.openai.com/codex/skills</a></li>
+<li>RELAI 6 个热门编程 Skills 实测：<a href="https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse">https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse</a></li>
+<li>Anthropic 工程博客 Unhobbling agent harnesses：<a href="https://claude.dev/blog/unhobbling-agent-harnesses/">https://claude.dev/blog/unhobbling-agent-harnesses/</a></li>
+<li>Uber Skills 治理博客：<a href="https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/">https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/</a></li>
+<li>Superpowers 头脑风暴 Skill：<a href="https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md">https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md</a></li>
+<li>skills 安装工具支持的 Agent 目录：<a href="https://github.com/vercel-labs/skills/blob/main/docs/agents.md">https://github.com/vercel-labs/skills/blob/main/docs/agents.md</a></li>
+<li>我的 Codex Skills 仓库：<a href="https://github.com/feiskyer/codex-settings">https://github.com/feiskyer/codex-settings</a></li>
+</ul>
+]]></content:encoded><dc:extent>10 min read</dc:extent></item></channel></rss>
